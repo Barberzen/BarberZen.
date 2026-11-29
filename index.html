@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="ro" class="scroll-smooth">
+<html lang="ro">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B0A08" />
   <title>BarberZen • Frizerie & Grooming în București (Colentina / Doamna Ghica)</title>
   <meta name="description" content="Skin fade fresh sau aranjat de barbă la BarberZen, zona Colentina. Tuns profesional, spălat relaxant și un vibe excelent. Programează-te online: Basic, Modern, Premium sau Ultimate." />
   <meta name="google-site-verification" content="lAcVpOPAxZ52yeSdIJXToXLkAfWsM1yPHyIOt8qXwbs" />
@@ -23,654 +24,429 @@
     "@graph": [
       { "@type": "WebSite", "@id": "https://barberzen.ro/#website", "name": "BarberZen", "url": "https://barberzen.ro/", "inLanguage": "ro-RO" },
       {
-        "@type": "HairSalon",
-        "@id": "https://barberzen.ro/#salon",
-        "name": "BarberZen",
-        "url": "https://barberzen.ro/",
-        "image": "https://barberzen.ro/benner.jpg",
-        "telephone": "+40728510009",
-        "email": "barberzen.oficial@gmail.com",
-        "priceRange": "35–100 lei",
+        "@type": "HairSalon", "@id": "https://barberzen.ro/#salon", "name": "BarberZen", "url": "https://barberzen.ro/",
+        "image": "https://barberzen.ro/benner.jpg", "telephone": "+40728510009", "email": "barberzen.oficial@gmail.com", "priceRange": "35–100 lei",
         "address": { "@type": "PostalAddress", "streetAddress": "Strada Silvia nr. 9", "addressLocality": "București", "addressCountry": "RO" },
         "hasMap": "https://maps.app.goo.gl/CHY3ZP2wNWtMAAyr8?g_st=ipc",
         "openingHoursSpecification": [
           { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Wednesday", "Thursday", "Friday", "Saturday"], "opens": "10:00", "closes": "21:00" },
           { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "10:00", "closes": "18:00" }
         ],
-        "sameAs": [
-          "https://www.facebook.com/share/19dk3HcFDM/?mibextid=wwXIfr",
-          "https://www.tiktok.com/@barberzen.ro?_r=1&_t=ZN-96FAnjEJCOk",
-          "https://www.instagram.com/barberzen.ro?igsh=Z3ZvZ3cwZHR3ODIx&utm_source=qr"
-        ]
+        "sameAs": ["https://www.facebook.com/share/19dk3HcFDM/?mibextid=wwXIfr","https://www.tiktok.com/@barberzen.ro?_r=1&_t=ZN-96FAnjEJCOk","https://www.instagram.com/barberzen.ro?igsh=Z3ZvZ3cwZHR3ODIx&utm_source=qr"]
       }
     ]
   }
   </script>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="preconnect" href="https://vietdqcdjvkzuvzgzulw.supabase.co" crossorigin>
-  <link rel="dns-prefetch" href="https://script.google.com">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..700&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://vietdqcdjvkzuvzgzulw.supabase.co" crossorigin>
+  <link rel="dns-prefetch" href="https://script.google.com">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg-base: #0A0B0E;
-      --bg-elevated: #12141A;
-      --copper: #D49A5A;
-      --copper-light: #E7B780;
-      --zen: #2DD4BF;
-      --text-main: #F4F4F6;
-      --text-muted: #9CA3AF;
+      --black: #0B0A08;
+      --coal: #151210;
+      --coal-2: #1E1A16;
+      --gold: #D4AF5F;
+      --gold-hi: #EBCF8C;
+      --foil: linear-gradient(135deg, #EBCF8C 0%, #C9A04A 48%, #DDB968 100%);
+      --bronze: #C48A4A;
+      --text: #F1EADD;
+      --muted: #B3A894;
+      --rule: rgba(212, 175, 95, 0.32);
+      --rule-soft: rgba(212, 175, 95, 0.16);
+      --err: #E58B7B;
+      --ok: #8FD3A0;
+      --serif: "Bodoni Moda", "Cardo", "Gelasio", Georgia, "Times New Roman", serif;
+      --sans: "Hanken Grotesk", "DM Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
     }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--black); color: var(--text); font-family: var(--sans); font-size: 16px; line-height: 1.6; -webkit-tap-highlight-color: transparent; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    h1, h2, h3, p { margin-top: 0; }
+    :focus-visible { outline: 3px solid var(--gold-hi); outline-offset: 3px; border-radius: 6px; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+    .serif { font-family: var(--serif); font-weight: 500; letter-spacing: -0.01em; line-height: 1.04; }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 26px; border-radius: 4px; border: 1px solid var(--gold); font: inherit; font-weight: 700; font-size: 16px; cursor: pointer; text-decoration: none; background: transparent; color: var(--gold-hi); transition: background 0.15s, color 0.15s; }
+    .btn:hover { background: rgba(212, 175, 95, 0.12); }
+    .btn-foil { background: var(--foil); color: var(--black); border-color: transparent; }
+    .btn-foil:hover { background: var(--foil); filter: brightness(1.08); }
+    .btn-sm { min-height: 40px; padding: 0 18px; font-size: 15px; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; filter: none; }
 
-    body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-base);
-      color: var(--text-main);
-      overflow-x: hidden;
-      margin: 0;
-    }
+    /* antet */
+    .top { position: sticky; top: 0; z-index: 30; background: rgba(11, 10, 8, 0.96); border-bottom: 1px solid var(--rule-soft); }
+    .top-in { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 12px; }
+    .brand { font-family: var(--serif); font-weight: 600; font-size: 25px; letter-spacing: 0.01em; text-decoration: none; color: var(--gold-hi); }
+    .nav { display: none; gap: 30px; font-weight: 500; color: var(--muted); font-size: 15px; }
+    .nav a { text-decoration: none; }
+    .nav a:hover { color: var(--gold-hi); }
+    .top-act { display: flex; gap: 8px; }
 
-    h1, h2, h3, .font-display {
-      font-family: 'Space Grotesk', sans-serif;
-    }
+    /* hero */
+    .hero { padding: 18px 0 40px; }
+    .frame { border: 1px solid var(--rule); padding: 34px 22px 30px; position: relative; }
+    .frame::before { content: ""; position: absolute; inset: 7px; border: 1px solid var(--rule-soft); pointer-events: none; }
+    .hero-grid { display: grid; gap: 34px; position: relative; }
+    .hero h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(42px, 11.4vw, 98px); line-height: 1.02; letter-spacing: -0.02em; margin: 0 0 22px; }
+    .hero h1 span { display: block; opacity: 0; transform: translateY(14px); animation: rise 0.9s cubic-bezier(.2, .7, .2, 1) forwards; }
+    .hero h1 span:nth-child(2) { animation-delay: 0.18s; font-style: italic; color: var(--gold-hi); }
+    .hero h1 span:nth-child(3) { animation-delay: 0.36s; }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+    .hero-sub { max-width: 34ch; font-size: 18px; color: var(--muted); margin: 0 0 24px; }
+    .status { display: inline-flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 600; color: var(--muted); }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #7C7365; flex: none; }
+    .status.open { color: var(--text); }
+    .status.open .dot { background: var(--ok); box-shadow: 0 0 0 4px rgba(143, 211, 160, 0.2); }
 
-    .ambient-hero {
-      background-image:
-        radial-gradient(circle at 82% 8%, rgba(212, 154, 90, 0.18) 0%, transparent 45%),
-        radial-gradient(circle at 14% 28%, rgba(45, 212, 191, 0.08) 0%, transparent 42%),
-        linear-gradient(180deg, #0D0F14 0%, #0A0B0E 100%);
-    }
+    .next { background: var(--coal); border: 1px solid var(--rule); border-radius: 6px; padding: 22px; align-self: start; }
+    .next h2 { font-family: var(--sans); font-size: 14px; font-weight: 700; color: var(--muted); margin: 0 0 8px; }
+    .next-when { font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 7vw, 40px); line-height: 1.05; margin: 0 0 4px; color: var(--gold-hi); }
+    .next-meta { color: var(--muted); font-size: 15px; margin: 0 0 18px; min-height: 24px; }
+    .next .btn { width: 100%; }
+    .hours { list-style: none; margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid var(--rule-soft); font-size: 15px; }
+    .hours li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; }
+    .hours .shut { color: var(--muted); }
 
-    .bz-glass {
-      background: linear-gradient(165deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-    }
+    /* secțiuni */
+    .sec { padding: 72px 0; }
+    .sec h2.serif { font-size: clamp(34px, 8vw, 58px); margin: 0 0 12px; }
+    .lead { max-width: 52ch; margin: 0 0 36px; font-size: 17px; color: var(--muted); }
+    .rule { border: 0; border-top: 1px solid var(--rule-soft); margin: 0; }
 
-    .bz-glass-copper {
-      background: linear-gradient(160deg, rgba(212, 154, 90, 0.11) 0%, rgba(18, 20, 26, 0.94) 100%);
-      border: 1px solid rgba(212, 154, 90, 0.32);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-    }
+    /* meniu servicii */
+    .board { list-style: none; margin: 0; padding: 0; }
+    .board li { border-top: 1px solid var(--rule-soft); }
+    .board li:last-child { border-bottom: 1px solid var(--rule-soft); }
+    .row { display: grid; grid-template-columns: 1fr auto; gap: 2px 18px; align-items: baseline; width: 100%; padding: 22px 4px; background: none; border: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+    .row:hover { background: rgba(212, 175, 95, 0.06); }
+    .row-name { font-family: var(--serif); font-weight: 500; font-size: clamp(28px, 6.4vw, 40px); line-height: 1.1; }
+    .row-price { font-family: var(--serif); font-weight: 600; font-size: clamp(28px, 6.4vw, 40px); color: var(--gold-hi); line-height: 1.1; text-align: right; }
+    .row-desc { grid-column: 1; color: var(--muted); font-size: 16px; max-width: 48ch; }
+    .row-time { grid-column: 2; text-align: right; color: var(--muted); font-size: 14px; }
+    .tag { display: inline-block; margin-left: 10px; padding: 3px 10px; border: 1px solid var(--gold); border-radius: 99px; color: var(--gold-hi); font-family: var(--sans); font-weight: 700; font-size: 12px; letter-spacing: 0; vertical-align: middle; }
+    .styles { margin-top: 34px; }
+    .styles h3 { font-size: 17px; margin: 0 0 12px; font-weight: 700; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { min-height: 44px; padding: 0 18px; border-radius: 99px; border: 1px solid var(--rule); background: transparent; font: inherit; font-weight: 600; cursor: pointer; color: var(--text); }
+    .chip:hover { border-color: var(--gold); color: var(--gold-hi); }
 
-    .modal-solid {
-      background: linear-gradient(160deg, #1B1713 0%, #12141A 60%);
-      border: 1px solid rgba(212, 154, 90, 0.32);
-      box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.8);
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior: contain;
-    }
-    body.modal-open { overflow: hidden; }
+    /* rezervare: pași */
+    .book { background: var(--coal); border-top: 1px solid var(--rule-soft); border-bottom: 1px solid var(--rule-soft); scroll-margin-top: 64px; }
+    .wiz { max-width: 760px; margin: 0 auto; }
+    .wiz-steps { list-style: none; margin: 0 0 26px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .wiz-steps li { border-top: 3px solid var(--rule-soft); padding-top: 8px; font-size: 14px; font-weight: 700; color: var(--muted); }
+    .wiz-steps li.is-done, .wiz-steps li.now { border-top-color: var(--gold); }
+    .wiz-steps li.now { color: var(--gold-hi); }
+    .pane { background: var(--black); border: 1px solid var(--rule-soft); border-radius: 6px; padding: 22px 18px; }
+    .pane h3 { font-family: var(--serif); font-weight: 500; font-size: 26px; margin: 0 0 16px; line-height: 1.1; }
+    .pane h3 small { display: block; font-family: var(--sans); font-size: 14px; color: var(--muted); font-weight: 500; margin-top: 4px; }
 
-    .btn-copper {
-      background: linear-gradient(135deg, #E3B074 0%, #C78947 100%);
-      color: #0B0C0E;
-      font-weight: 700;
-      transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
-    }
+    .svc { display: grid; gap: 10px; }
+    .svc-row { display: grid; grid-template-columns: 1fr auto; gap: 2px 14px; align-items: baseline; width: 100%; text-align: left; background: var(--coal); border: 1px solid var(--rule-soft); border-radius: 6px; padding: 14px 16px; cursor: pointer; font: inherit; color: inherit; }
+    .svc-row:hover { border-color: var(--rule); }
+    .svc-row[aria-checked="true"] { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); background: var(--coal-2); }
+    .svc-name { font-family: var(--serif); font-weight: 600; font-size: 22px; line-height: 1.1; }
+    .svc-price { font-family: var(--serif); font-weight: 600; font-size: 22px; color: var(--gold-hi); }
+    .svc-meta { grid-column: 1 / -1; color: var(--muted); font-size: 14px; }
 
-    .btn-copper:hover {
-      filter: brightness(1.06);
-      box-shadow: 0 12px 28px -8px rgba(212, 154, 90, 0.45);
-    }
+    #cal { max-width: 440px; }
+    .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .cal-title { font-weight: 700; font-size: 17px; }
+    .cal-nav { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--rule); background: transparent; font-size: 22px; line-height: 1; cursor: pointer; color: var(--gold-hi); }
+    .cal-nav:disabled { opacity: 0.25; cursor: not-allowed; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .cal-dow { text-align: center; font-size: 12px; font-weight: 700; color: var(--muted); padding-bottom: 2px; }
+    .cal-cell { aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; font: inherit; font-size: 15px; border: 1px solid transparent; background: transparent; color: #7C7365; padding: 0; }
+    .cal-cell.open { border-color: var(--rule); color: var(--text); font-weight: 700; cursor: pointer; }
+    .cal-cell.open:hover { border-color: var(--gold); }
+    .cal-cell.today { text-decoration: underline; text-underline-offset: 4px; }
+    .cal-cell.sel { background: var(--foil); border-color: transparent; color: var(--black); }
+    .cal-cell.shut { text-decoration: line-through; opacity: 0.5; }
 
-    .btn-copper:active {
-      transform: scale(0.98);
-    }
+    /* rigla de ore */
+    .ruler-h { margin: 26px 0 10px; font-family: var(--serif); font-weight: 500; font-size: 22px; }
+    .ruler-h small { font-family: var(--sans); font-size: 14px; color: var(--muted); margin-left: 8px; }
+    .hr { display: grid; grid-template-columns: 52px 1fr; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--rule-soft); }
+    .hr-h { font-family: var(--serif); font-weight: 500; font-size: 30px; color: var(--gold); line-height: 1; }
+    .hr-s { display: flex; flex-wrap: wrap; gap: 8px; }
+    .hr-s em { font-style: normal; font-size: 14px; color: var(--muted); }
+    .slot { min-height: 44px; min-width: 70px; border-radius: 4px; border: 1px solid var(--gold); background: transparent; font: inherit; font-weight: 700; font-size: 16px; cursor: pointer; color: var(--gold-hi); padding: 0 14px; }
+    .slot:hover { background: rgba(212, 175, 95, 0.14); }
+    .slot[aria-pressed="true"] { background: var(--foil); border-color: transparent; color: var(--black); }
+    .slot-note { color: var(--muted); margin: 0; }
 
-    .pass-card-surface {
-      background:
-        radial-gradient(circle at 88% 18%, rgba(212, 154, 90, 0.26) 0%, transparent 50%),
-        radial-gradient(circle at 12% 88%, rgba(45, 212, 191, 0.14) 0%, transparent 52%),
-        linear-gradient(135deg, #171A22 0%, #0E1015 55%, #1A1614 100%);
-      border: 1px solid rgba(212, 154, 90, 0.38);
-      box-shadow: 0 24px 50px -15px rgba(0, 0, 0, 0.85);
-    }
+    .field { display: block; margin: 0 0 14px; }
+    .field span { display: block; font-size: 14px; font-weight: 700; margin: 0 0 5px; }
+    .field input { width: 100%; min-height: 52px; padding: 0 14px; border: 1px solid var(--rule); border-radius: 4px; font: inherit; font-size: 16px; background: var(--coal); color: var(--text); }
+    .field input:focus { border-color: var(--gold-hi); outline: none; box-shadow: 0 0 0 1px var(--gold-hi); }
+    .sum { margin: 18px 0 0; padding: 14px 16px; border: 1px solid var(--rule-soft); border-radius: 6px; display: grid; gap: 6px; font-size: 15px; }
+    .sum div { display: flex; justify-content: space-between; gap: 14px; }
+    .sum span { color: var(--muted); }
+    .sum strong { text-align: right; }
 
-    .geo-grid {
-      background-size: 36px 36px;
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-    }
+    .wiz-nav { display: flex; gap: 10px; margin-top: 18px; position: sticky; bottom: 0; padding: 12px 0; background: var(--coal); }
+    .wiz-nav .btn { flex: 1; }
+    .wiz-nav #back-btn { flex: 0 0 auto; }
+    .msg { min-height: 24px; margin: 14px 0 0; font-size: 15px; font-weight: 700; color: var(--err); }
+    .peek { margin: 18px 0 0; font-size: 14px; color: var(--muted); text-align: center; }
 
-    select.bz-select {
-      appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23D49A5A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 14px center;
-      background-size: 16px;
-    }
+    .done { background: var(--black); border: 1px solid var(--gold); border-radius: 6px; padding: 30px 22px; text-align: left; }
+    .done-mark { width: 56px; height: 56px; border-radius: 50%; background: var(--foil); color: var(--black); display: grid; place-items: center; margin: 0 0 16px; }
+    .done h2 { font-size: clamp(32px, 7vw, 46px); margin: 0 0 8px; }
+    .done .btn { width: 100%; margin: 0 0 10px; }
+    .done .lead { margin-bottom: 18px; }
 
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
+    /* abonamente */
+    .plans { display: grid; gap: 18px; }
+    .plan { border: 1px solid var(--rule); border-radius: 6px; padding: 28px 24px; display: flex; flex-direction: column; background: var(--coal); }
+    .plan.hot { border-color: var(--gold); background: linear-gradient(180deg, #221C13 0%, var(--coal) 70%); }
+    .plan h3 { font-family: var(--serif); font-weight: 500; font-size: 32px; margin: 0 0 4px; line-height: 1.05; }
+    .plan-price { font-family: var(--serif); font-weight: 600; font-size: 38px; color: var(--gold-hi); line-height: 1.1; margin: 4px 0 0; }
+    .plan-price small { font-family: var(--sans); font-weight: 500; font-size: 15px; color: var(--muted); }
+    .stamps { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 7px; margin: 22px 0; max-width: calc(var(--cols) * 36px); }
+    .stamps i { aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--gold); display: block; opacity: 0.6; }
+    .stamps i:first-child { background: var(--foil); border-color: transparent; opacity: 1; }
+    .plan ul { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 10px; }
+    .plan li { padding-left: 20px; position: relative; }
+    .plan li::before { content: ""; position: absolute; left: 0; top: 11px; width: 8px; height: 1px; background: var(--gold); box-shadow: 0 0 0 0.5px var(--gold); }
+    .plan .btn { margin-top: auto; }
+
+    .pass { margin-top: 28px; border: 1px solid var(--rule-soft); border-radius: 6px; padding: 28px 24px; display: grid; gap: 16px; }
+    .pass h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(28px, 6vw, 38px); margin: 0; line-height: 1.05; }
+    .pass p { margin: 0; color: var(--muted); max-width: 52ch; }
+    .pass .btn { justify-self: start; }
+
+    /* locație */
+    .loc { display: grid; gap: 34px; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0; }
+    .info { display: grid; gap: 6px; }
+    .info a { color: var(--gold-hi); font-weight: 600; }
+    .map-btn { display: grid; place-items: center; text-align: center; min-height: 320px; border: 1px dashed var(--rule); border-radius: 6px; background: var(--coal); font: inherit; cursor: pointer; padding: 20px; width: 100%; color: var(--text); }
+    .map-btn:hover { border-color: var(--gold); }
+    .map-btn strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 28px; margin-bottom: 6px; }
+    .map-btn span span { color: var(--muted); font-size: 15px; }
+    .map-frame { width: 100%; height: 360px; border: 0; border-radius: 6px; filter: grayscale(0.4) contrast(1.05); }
+
+    .foot { padding: 34px 0 44px; border-top: 1px solid var(--rule-soft); color: var(--muted); font-size: 14px; }
+    .foot p { margin: 0 0 8px; }
+    .foot a:hover { color: var(--gold-hi); }
+    .foot .social { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 14px; font-size: 15px; font-weight: 600; color: var(--text); }
+
+    @media (min-width: 900px) {
+      .nav { display: flex; }
+      .hero { padding: 28px 0 56px; }
+      .frame { padding: 64px 56px; }
+      .hero-grid { grid-template-columns: 1.3fr 0.8fr; gap: 56px; align-items: end; }
+      .plans { grid-template-columns: 1fr 1fr; gap: 24px; }
+      .pass { grid-template-columns: 1fr auto; align-items: center; }
+      .pass-txt { display: grid; gap: 10px; }
+      .loc { grid-template-columns: 1fr 1fr; gap: 64px; }
+      .pane { padding: 30px 30px; }
+      .svc { grid-template-columns: 1fr 1fr; }
+      .hr { grid-template-columns: 64px 1fr; }
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero h1 span { animation: none; opacity: 1; transform: none; }
     }
   </style>
 </head>
-<body class="antialiased selection:bg-[#D49A5A] selection:text-[#0A0B0E]">
-
-  <header class="sticky top-0 z-40 bg-[#0A0B0E]/85 backdrop-blur-xl border-b border-white/[0.07]">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
-      <a href="#" class="flex items-center gap-2.5 group shrink-0">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#1C1F28] to-[#111318] border border-[#D49A5A]/40 flex items-center justify-center overflow-hidden group-hover:border-[#D49A5A] transition">
-          <img src="Logo.jpeg" alt="BarberZen" class="w-full h-full object-cover" />
-        </div>
-        <div class="leading-none">
-          <span class="font-display text-lg sm:text-xl font-bold tracking-wider text-white block">BARBER<span class="text-[#D49A5A]">ZEN</span></span>
-          <span class="text-[10px] tracking-[0.22em] text-gray-400 uppercase block mt-0.5">BUCUREȘTI</span>
-        </div>
-      </a>
-
-      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-gray-300">
-        <a href="#servicii" class="hover:text-[#D49A5A] transition">Servicii</a>
-        <a href="#despre" class="hover:text-[#D49A5A] transition">Despre noi</a>
-        <a href="#lookbook" class="hover:text-[#D49A5A] transition">Lookbook</a>
-        <a href="#abonamente" class="hover:text-[#D49A5A] transition">Abonamente</a>
-        <a href="#pass" class="hover:text-[#D49A5A] transition flex items-center gap-1.5">
-          <span>BarberZen Pass</span>
-          <span class="w-1.5 h-1.5 rounded-full bg-[#2DD4BF]"></span>
-        </a>
-        <a href="#aplicatie" class="hover:text-[#D49A5A] transition">Aplicație</a>
-        <a href="#locatie" class="hover:text-[#D49A5A] transition">Locație</a>
+<body>
+  <header class="top">
+    <div class="wrap top-in">
+      <a href="#" class="brand" aria-label="BarberZen, început pagină">BarberZen</a>
+      <nav class="nav" aria-label="Meniu principal">
+        <a href="#preturi">Servicii</a><a href="#abonamente">Abonamente</a><a href="#locatie">Locație</a>
       </nav>
-
-      <div class="flex items-center gap-2.5">
-        <button type="button" onclick="openBookingModal()" class="btn-copper px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer">
-          <span>Programează-te</span>
-        </button>
-
-        <button type="button" onclick="toggleMobileMenu()" aria-label="Deschide meniul" class="lg:hidden w-10 h-10 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-gray-200 active:scale-95 transition">
-          <svg id="menu-icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="4" y1="7" x2="20" y2="7"></line>
-            <line x1="4" y1="12" x2="20" y2="12"></line>
-            <line x1="4" y1="17" x2="20" y2="17"></line>
-          </svg>
-          <svg id="menu-icon-close" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <div id="mobile-menu" class="hidden lg:hidden bg-[#0E1016] border-b border-white/10 px-5 pt-3 pb-6 space-y-3">
-      <div class="grid grid-cols-2 gap-2.5 text-sm font-medium">
-        <a href="#servicii" onclick="closeMobileMenu()" class="p-3 rounded-xl bg-white/[0.04] text-gray-200 hover:text-[#D49A5A]">Servicii & Prețuri</a>
-        <a href="#lookbook" onclick="closeMobileMenu()" class="p-3 rounded-xl bg-white/[0.04] text-gray-200 hover:text-[#D49A5A]">Lookbook Stiluri</a>
-        <a href="#abonamente" onclick="closeMobileMenu()" class="p-3 rounded-xl bg-white/[0.04] text-gray-200 hover:text-[#D49A5A]">Abonamente</a>
-        <a href="#pass" onclick="closeMobileMenu()" class="p-3 rounded-xl bg-white/[0.04] text-gray-200 hover:text-[#D49A5A] flex items-center justify-between">
-          <span>BarberZen Pass</span>
-          <span class="w-2 h-2 rounded-full bg-[#2DD4BF]"></span>
-        </a>
-        <a href="#aplicatie" onclick="closeMobileMenu()" class="p-3 rounded-xl bg-white/[0.04] text-gray-200 hover:text-[#D49A5A]">Aplicație Mobilă</a>
-        <a href="#locatie" onclick="closeMobileMenu()" class="p-3 rounded-xl bg-white/[0.04] text-gray-200 hover:text-[#D49A5A]">Locație & Contact</a>
-      </div>
-      <div class="pt-2 flex items-center gap-2.5">
-        <a href="tel:+40728510009" class="flex-1 py-3 rounded-xl bg-white/[0.06] border border-white/10 text-center text-xs font-semibold text-gray-200">
-          Sună la salon
-        </a>
-        <button type="button" onclick="closeMobileMenu(); openBookingModal();" class="flex-1 btn-copper py-3 rounded-xl text-xs">
-          Rezervă online →
-        </button>
+      <div class="top-act">
+        <a href="tel:+40728510009" class="btn btn-sm" aria-label="Sună la salon">Sună</a>
+        <a href="#rezerva" class="btn btn-sm btn-foil" data-go="1">Rezervă</a>
       </div>
     </div>
   </header>
 
-  <section class="ambient-hero geo-grid relative pt-10 pb-16 sm:pt-16 sm:pb-24 px-4 sm:px-6 border-b border-white/[0.06]">
-    <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-      <div class="lg:col-span-7 space-y-6">
-        <div class="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-white/10 text-xs">
-          <span class="flex items-center gap-1 text-[#D49A5A] font-bold">
-            <span>★ 5.0</span>
-            <span class="text-gray-400 font-normal">(47+ recenzii Google)</span>
-          </span>
-          <span class="text-gray-600">•</span>
-          <span class="text-emerald-400 font-medium flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            Colentina / Doamna Ghica
-          </span>
-        </div>
-
-        <h1 class="text-4xl sm:text-5xl lg:text-[58px] font-bold tracking-tight leading-[1.08] text-white">
-          Precizie la fiecare detaliu. <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#E7B780] via-[#D49A5A] to-[#B87B3B]">Fără grabă.</span>
-        </h1>
-
-        <p class="text-base sm:text-lg text-gray-300/90 max-w-xl leading-relaxed">
-          Un spațiu de grooming modern pe <strong class="text-white font-semibold">Strada Silvia nr. 9</strong>. Vii la ora programată, te relaxezi și pleci cu un fade curat, adaptat fizionomiei tale — fără așteptări inutile.
-        </p>
-
-        <div class="flex flex-wrap gap-3 pt-1 text-xs sm:text-sm text-gray-300">
-          <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/[0.03] border border-white/[0.07]">
-            <span class="text-[#2DD4BF]">✓</span>
-            <span>Programare respectată la minut</span>
-          </div>
-          <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/[0.03] border border-white/[0.07]">
-            <span class="text-[#2DD4BF]">✓</span>
-            <span>Pachete clare de la 35 lei</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="lg:col-span-5">
-        <div class="bz-glass-copper rounded-3xl p-6 sm:p-7 shadow-2xl relative overflow-hidden">
-          <div class="flex items-center justify-between mb-5">
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="frame">
+          <div class="hero-grid">
             <div>
-              <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#D49A5A]">Rezervare Online</span>
-              <h2 class="text-2xl font-bold text-white mt-0.5">Programare rapidă</h2>
+              <h1><span>Tuns curat.</span><span>Barbă la linie.</span><span>Fără grabă.</span></h1>
+              <p class="hero-sub">Frizerie pe Strada Silvia nr. 9, în Colentina. Ajungi la ora ta și te ocupăm imediat.</p>
+              <div id="status" class="status" role="status"><span class="dot"></span><span id="status-text">Se verifică programul</span></div>
             </div>
-            <div class="w-10 h-10 rounded-2xl bg-[#D49A5A]/15 border border-[#D49A5A]/30 flex items-center justify-center text-[#D49A5A]">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                <line x1="16" y1="2" x2="16" y2="6"></line>
-                <line x1="8" y1="2" x2="8" y2="6"></line>
-                <line x1="3" y1="10" x2="21" y2="10"></line>
-              </svg>
-            </div>
-          </div>
-
-          <div class="space-y-4">
-            <div>
-              <label for="quick-service" class="block text-xs font-semibold text-gray-300 mb-1.5">Alege pachetul</label>
-              <select id="quick-service" onchange="onQuickServiceChange()" class="bz-select w-full px-4 py-3.5 rounded-2xl bg-[#0D0F14] border border-white/15 text-sm font-semibold text-white focus:outline-none focus:border-[#D49A5A]">
-                <option value="basic">Basic — 35 lei (20 min • Tuns clasic sau Barbă)</option>
-                <option value="modern" selected>Modern — 50 lei (30 min • Skin Fade & Styling)</option>
-                <option value="premium">Premium — 75 lei (40 min • Tuns, Spălat, Masaj & Styling)</option>
-                <option value="ultimate">Ultimate — 100 lei (50 min • Ritual complet)</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="quick-day" class="block text-xs font-semibold text-gray-300 mb-1.5">Când vrei să vii?</label>
-              <select id="quick-day" onchange="updateQuickSummary()" class="bz-select w-full px-4 py-3.5 rounded-2xl bg-[#0D0F14] border border-white/15 text-sm font-semibold text-white focus:outline-none focus:border-[#D49A5A]">
-                <option value="Astăzi">Astăzi (verifică locurile libere)</option>
-                <option value="Mâine" selected>Mâine</option>
-                <option value="Săptămâna aceasta">În cursul acestei săptămâni</option>
-                <option value="Weekend">Sâmbătă (Weekend)</option>
-              </select>
-            </div>
-
-            <div class="p-3.5 rounded-2xl bg-black/40 border border-white/[0.07] flex items-center justify-between text-xs">
-              <div>
-                <span class="text-gray-400 block">Total estimat la salon</span>
-                <span id="quick-duration" class="text-gray-300 font-medium">Durată: 30 min • Str. Silvia nr. 9</span>
-              </div>
-              <span id="quick-price" class="text-xl font-extrabold text-[#D49A5A]">50 lei</span>
-            </div>
-
-            <button type="button" onclick="openBookingModalFromQuick()" class="btn-copper w-full py-4 rounded-2xl text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer">
-              <span>Continuă spre calendar</span>
-              <span>→</span>
-            </button>
-
-            <p class="text-[11px] text-center text-gray-400">
-              Confirmare instantă pe email • Calendar Google sincronizat automat
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="servicii" class="py-16 sm:py-24 px-4 sm:px-6 max-w-6xl mx-auto">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
-      <div>
-        <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#D49A5A]">Servicii & Tarife</span>
-        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Tuns, barbă și ritual de îngrijire.</h2>
-      </div>
-      <p class="text-sm text-gray-400 max-w-md">
-        Fiecare pachet include consultanță scurtă înainte de tuns, produse profesionale de styling și atenție completă pe toată durata ședinței.
-      </p>
-    </div>
-
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-      <div class="bz-glass rounded-3xl p-6 flex flex-col justify-between hover:border-[#D49A5A]/40 transition">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white/[0.06] text-gray-300">20 min</span>
-            <span class="text-2xl font-extrabold text-[#D49A5A]">35 <span class="text-xs font-normal text-gray-400">lei</span></span>
-          </div>
-          <h3 class="text-xl font-bold text-white">Basic</h3>
-          <p class="text-xs text-gray-400 mt-1.5 leading-relaxed">Ideal pentru întreținere rapidă: tuns clasic sau barbă.</p>
-          <ul class="mt-5 space-y-2.5 text-xs text-gray-300 border-t border-white/[0.07] pt-4">
-            <li class="flex items-start gap-2"><span class="text-[#D49A5A] font-bold">✓</span><span>Tuns clasic</span></li>
-            <li class="flex items-start gap-2"><span class="text-[#D49A5A] font-bold">✓</span><span><strong>SAU</strong> Barbă (tuns barbă și contur)</span></li>
-          </ul>
-        </div>
-        <button type="button" onclick="selectAndBook('basic')" class="mt-6 w-full py-3 rounded-xl bg-white/[0.06] hover:bg-[#D49A5A] hover:text-[#0A0B0E] border border-white/10 text-xs font-bold text-white transition cursor-pointer">Rezervă Basic</button>
-      </div>
-
-      <div class="bz-glass-copper rounded-3xl p-6 flex flex-col justify-between relative shadow-xl">
-        <div class="absolute -top-3 right-5 px-3 py-1 rounded-full bg-[#D49A5A] text-[#0A0B0E] text-[10px] font-extrabold uppercase tracking-wider">Cel mai ales</div>
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#D49A5A]/15 text-[#D49A5A]">30 min</span>
-            <span class="text-2xl font-extrabold text-[#D49A5A]">50 <span class="text-xs font-normal text-gray-300">lei</span></span>
-          </div>
-          <h3 class="text-xl font-bold text-white">Modern</h3>
-          <p class="text-xs text-gray-300 mt-1.5 leading-relaxed">Pierdere precisă (Skin Fade / Taper) și textură adaptată formei capului.</p>
-          <ul class="mt-5 space-y-2.5 text-xs text-gray-200 border-t border-white/10 pt-4">
-            <li class="flex items-start gap-2"><span class="text-[#D49A5A] font-bold">✓</span><span>Skin Fade, Taper Fade sau Crop texturat</span></li>
-            <li class="flex items-start gap-2"><span class="text-[#D49A5A] font-bold">✓</span><span>Finisaj cu shaver & contur brici</span></li>
-          </ul>
-        </div>
-        <button type="button" onclick="selectAndBook('modern')" class="mt-6 btn-copper w-full py-3 rounded-xl text-xs cursor-pointer">Rezervă Modern</button>
-      </div>
-
-      <div class="bz-glass rounded-3xl p-6 flex flex-col justify-between hover:border-[#D49A5A]/40 transition">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white/[0.06] text-gray-300">40 min</span>
-            <span class="text-2xl font-extrabold text-[#D49A5A]">75 <span class="text-xs font-normal text-gray-400">lei</span></span>
-          </div>
-          <h3 class="text-xl font-bold text-white">Premium</h3>
-          <p class="text-xs text-gray-400 mt-1.5 leading-relaxed">Tuns, spălat, masaj și styling.</p>
-          <ul class="mt-5 space-y-2.5 text-xs text-gray-300 border-t border-white/[0.07] pt-4">
-            <li class="flex items-start gap-2"><span class="text-[#D49A5A] font-bold">✓</span><span>Tuns</span></li>
-            <li class="flex items-start gap-2"><span class="text-[#D49A5A] font-bold">✓</span><span>Spălat și masaj relaxant</span></li>
-            <li class="flex items-start gap-2"><span class="text-[#D49A5A] font-bold">✓</span><span>Styling</span></li>
-          </ul>
-        </div>
-        <button type="button" onclick="selectAndBook('premium')" class="mt-6 w-full py-3 rounded-xl bg-white/[0.06] hover:bg-[#D49A5A] hover:text-[#0A0B0E] border border-white/10 text-xs font-bold text-white transition cursor-pointer">Rezervă Premium</button>
-      </div>
-
-      <div class="bz-glass rounded-3xl p-6 flex flex-col justify-between hover:border-[#2DD4BF]/40 transition relative">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#2DD4BF]/10 text-[#2DD4BF]">50 min</span>
-            <span class="text-2xl font-extrabold text-[#D49A5A]">100 <span class="text-xs font-normal text-gray-400">lei</span></span>
-          </div>
-          <h3 class="text-xl font-bold text-white flex items-center gap-2">
-            <span>Ultimate</span>
-            <span class="text-[10px] px-2 py-0.5 rounded bg-[#2DD4BF]/15 text-[#2DD4BF] font-bold uppercase">Zen Ritual</span>
-          </h3>
-          <p class="text-xs text-gray-400 mt-1.5 leading-relaxed">Tuns personalizat, spălat, masaj, îngrijire completă a bărbii și styling final.</p>
-          <ul class="mt-5 space-y-2.5 text-xs text-gray-300 border-t border-white/[0.07] pt-4">
-            <li class="flex items-start gap-2"><span class="text-[#2DD4BF] font-bold">✓</span><span>Orice stil de tuns din pachetul Modern</span></li>
-            <li class="flex items-start gap-2"><span class="text-[#2DD4BF] font-bold">✓</span><span>Spălat și masaj relaxant</span></li>
-            <li class="flex items-start gap-2"><span class="text-[#2DD4BF] font-bold">✓</span><span>Îngrijirea completă a bărbii și styling final</span></li>
-          </ul>
-        </div>
-        <button type="button" onclick="selectAndBook('ultimate')" class="mt-6 w-full py-3 rounded-xl bg-white/[0.06] hover:bg-[#D49A5A] hover:text-[#0A0B0E] border border-white/10 text-xs font-bold text-white transition cursor-pointer">Rezervă Ultimate</button>
-      </div>
-    </div>
-  </section>
-
-  <section id="despre" class="py-16 sm:py-24 px-4 sm:px-6 bg-[#0D0F14] border-y border-white/[0.06]">
-    <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 items-center">
-      <div class="lg:col-span-5 grid grid-cols-2 gap-4">
-        <div class="col-span-2 rounded-3xl p-6 bg-gradient-to-br from-[#181B24] to-[#101218] border border-[#D49A5A]/25 relative overflow-hidden">
-          <div class="flex items-center justify-between gap-3">
-            <div>
-              <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#2DD4BF]">Filosofia Noastră</span>
-              <h3 class="text-xl font-bold text-white mt-1">Timp dedicat exclusiv ție</h3>
-            </div>
-            <img src="Logo.jpeg" alt="BarberZen" class="w-12 h-12 rounded-2xl object-cover border border-[#D49A5A]/40 shrink-0" />
-          </div>
-          <p class="text-xs text-gray-400 mt-3 leading-relaxed">
-            La BarberZen nu lucrăm pe bandă rulantă. Fiecare interval este calculat astfel încât să ai parte de liniște, igienă impecabilă și un rezultat care arată bine și peste două săptămâni.
-          </p>
-        </div>
-        <div class="bz-glass rounded-2xl p-5 text-center">
-          <p class="text-3xl font-extrabold text-[#D49A5A]">5.0 ★</p>
-          <p class="text-xs text-gray-400 mt-1">Rating Google verificat</p>
-        </div>
-        <div class="bz-glass rounded-2xl p-5 text-center">
-          <p class="text-3xl font-extrabold text-[#2DD4BF]">0 min</p>
-          <p class="text-xs text-gray-400 mt-1">Așteptare la programări</p>
-        </div>
-      </div>
-
-      <div class="lg:col-span-7 space-y-5">
-        <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#D49A5A]">Despre BarberZen</span>
-        <h2 class="text-3xl sm:text-4xl font-bold text-white leading-tight">Mai mult decât o tunsoare — un moment de reset în mijlocul zilei.</h2>
-        <p class="text-sm sm:text-base text-gray-300 leading-relaxed">
-          Situat în zona liniștită de case din <strong class="text-white">Colentina / Doamna Ghica (Str. Silvia nr. 9)</strong>, BarberZen îmbină tehnica precisă de frizerie modernă cu o atmosferă calmă, prietenoasă și fără pretenții inutile.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section id="lookbook" class="py-16 sm:py-24 px-4 sm:px-6 max-w-6xl mx-auto">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-      <div>
-        <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#D49A5A]">Lookbook BarberZen</span>
-        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Alege stilul înainte să ajungi.</h2>
-      </div>
-      <p class="text-sm text-gray-400 max-w-md">Apasă pe un stil pentru a selecta automat pachetul potrivit.</p>
-    </div>
-
-    <div class="flex gap-2 overflow-x-auto no-scrollbar pb-4 mb-6">
-      <button type="button" onclick="filterLookbook('all')" data-filter="all" class="lb-filter px-4 py-2 rounded-full text-xs font-bold bg-[#D49A5A] text-[#0A0B0E] shrink-0 transition cursor-pointer">Toate stilurile</button>
-      <button type="button" onclick="filterLookbook('fade')" data-filter="fade" class="lb-filter px-4 py-2 rounded-full text-xs font-semibold bg-white/[0.05] text-gray-300 border border-white/10 shrink-0 transition cursor-pointer">Skin Fade & Taper</button>
-      <button type="button" onclick="filterLookbook('crop')" data-filter="crop" class="lb-filter px-4 py-2 rounded-full text-xs font-semibold bg-white/[0.05] text-gray-300 border border-white/10 shrink-0 transition cursor-pointer">Crop & Textură</button>
-      <button type="button" onclick="filterLookbook('beard')" data-filter="beard" class="lb-filter px-4 py-2 rounded-full text-xs font-semibold bg-white/[0.05] text-gray-300 border border-white/10 shrink-0 transition cursor-pointer">Tuns + Barbă</button>
-      <button type="button" onclick="filterLookbook('classic')" data-filter="classic" class="lb-filter px-4 py-2 rounded-full text-xs font-semibold bg-white/[0.05] text-gray-300 border border-white/10 shrink-0 transition cursor-pointer">Clasic & Scissor Cut</button>
-    </div>
-
-    <div id="lookbook-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-  </section>
-
-  <section id="abonamente" class="py-16 sm:py-24 px-4 sm:px-6 bg-[#0D0F14] border-y border-white/[0.06]">
-    <div class="max-w-6xl mx-auto space-y-20">
-      <div>
-        <div class="text-center max-w-2xl mx-auto mb-12">
-          <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#D49A5A]">Abonamente</span>
-          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Vii regulat? Economisești simplu.</h2>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-          <div class="bz-glass rounded-3xl p-7 flex flex-col justify-between">
-            <div>
-              <div class="flex items-start justify-between gap-4">
-                <div>
-                  <span class="text-[11px] font-bold uppercase tracking-wider text-[#2DD4BF]">Întreținere în fiecare săptămână</span>
-                  <h3 class="text-2xl font-bold text-white mt-1">Pachet Lunar Refresh</h3>
-                </div>
-                <div class="text-right">
-                  <span class="text-3xl font-extrabold text-[#D49A5A]">160</span>
-                  <span class="text-xs text-gray-400 block">lei / lună</span>
-                </div>
-              </div>
-              <ul class="mt-6 space-y-3 text-sm text-gray-300 border-t border-white/[0.08] pt-5">
-                <li class="flex items-center gap-2.5"><span class="text-[#D49A5A] font-bold">✓</span><span><strong>4 tunsori Modern</strong> incluse pe lună</span></li>
-                <li class="flex items-center gap-2.5"><span class="text-[#D49A5A] font-bold">✓</span><span>Valabil în orice zi de Miercuri până Vineri</span></li>
+            <div class="next" aria-live="polite">
+              <h2>Prima oră liberă</h2>
+              <p id="next-when" class="next-when">Caut...</p>
+              <p id="next-meta" class="next-meta">Verific calendarul salonului.</p>
+              <button id="next-btn" type="button" class="btn btn-foil" disabled>Rezervă această oră</button>
+              <ul class="hours">
+                <li><span>Miercuri – Sâmbătă</span><strong>10:00 – 21:00</strong></li>
+                <li><span>Duminică</span><strong>10:00 – 18:00</strong></li>
+                <li class="shut"><span>Luni – Marți</span><strong>Închis</strong></li>
               </ul>
             </div>
-            <button type="button" onclick="openSubscriptionModal('Pachet Lunar Refresh (4x Modern)', '160 lei / lună')" class="mt-7 w-full py-3.5 rounded-2xl bg-white/[0.07] hover:bg-white/[0.12] border border-[#D49A5A]/35 text-sm font-bold text-white transition cursor-pointer">Solicită Pachetul Lunar</button>
-          </div>
-
-          <div class="bz-glass-copper rounded-3xl p-7 flex flex-col justify-between relative">
-            <div class="absolute -top-3 right-6 px-3 py-1 rounded-full bg-[#2DD4BF] text-[#0A0B0E] text-[10px] font-extrabold uppercase tracking-wider">All-Inclusive 6 Luni</div>
-            <div>
-              <div class="flex items-start justify-between gap-4">
-                <div>
-                  <span class="text-[11px] font-bold uppercase tracking-wider text-[#D49A5A]">Intretinere saptamanala 24 sedinte</span>
-                  <h3 class="text-2xl font-bold text-white mt-1">Abonament Zen 6 Luni</h3>
-                </div>
-                <div class="text-right">
-                  <span class="text-3xl font-extrabold text-[#D49A5A]">2.100</span>
-                  <span class="text-xs text-gray-300 block">lei / 6 luni</span>
-                </div>
-              </div>
-              <ul class="mt-6 space-y-3 text-sm text-gray-200 border-t border-white/10 pt-5">
-                <li class="flex items-center gap-2.5"><span class="text-[#D49A5A] font-bold">✓</span><span>Te tunzi <strong>de 24 de ori</strong> timp de 6 luni</span></li>
-                <li class="flex items-center gap-2.5"><span class="text-[#D49A5A] font-bold">✓</span><span>Include pachetul Ultimate</span></li>
-              </ul>
-            </div>
-            <button type="button" onclick="openSubscriptionModal('Abonament Zen 6 Luni (24 ședințe)', '2.100 lei / 6 luni')" class="mt-7 btn-copper w-full py-3.5 rounded-2xl text-sm cursor-pointer">Activează Abonament 6 Luni</button>
           </div>
         </div>
       </div>
+    </section>
 
-      <div id="pass" class="grid lg:grid-cols-12 gap-10 items-center pt-4">
-        <div class="lg:col-span-6 space-y-5">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#2DD4BF]/10 border border-[#2DD4BF]/30 text-xs font-bold text-[#2DD4BF]"><span>Card Digital de Fidelitate</span></div>
-          <h2 class="text-3xl sm:text-4xl font-bold text-white">BarberZen Pass</h2>
-          <p class="text-sm text-gray-300 leading-relaxed">Deschide aplicația mobilă pentru a-ți vedea token-ul, punctele și istoricul sincronizat.</p>
-          <a href="https://barberzen.github.io/BarberZen-Apps/" target="_blank" rel="noopener noreferrer" class="btn-copper inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl text-sm">
-            <span>Deschide aplicația BarberZen Pass</span>
-            <span>↗</span>
-          </a>
+    <section id="preturi" class="sec">
+      <div class="wrap">
+        <h2 class="serif">Servicii și prețuri</h2>
+        <p class="lead">Fiecare pachet începe cu o scurtă discuție despre ce îți dorești. Apasă pe un serviciu ca să alegi ziua și ora.</p>
+        <ul id="board" class="board"></ul>
+        <div class="styles">
+          <h3>Știi deja stilul?</h3>
+          <div id="chips" class="chips"></div>
         </div>
-        <div class="lg:col-span-6">
-          <div class="pass-card-surface rounded-3xl p-6 sm:p-7">
-            <div class="flex items-center justify-between mb-6">
-              <span class="text-xs font-extrabold tracking-[0.18em] text-[#D49A5A]">BARBERZEN PASS</span>
-              <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-[#D49A5A]/15 border border-[#D49A5A]/30 text-[#D49A5A]">MEMBER</span>
-            </div>
-            <p class="font-mono text-xs sm:text-sm text-gray-200 tracking-wider mb-6">STR. SILVIA NR. 9 • BUCUREȘTI</p>
-            <div class="flex items-end justify-between gap-4">
-              <div>
-                <p class="text-base font-bold text-white">Club BarberZen</p>
-                <p class="text-xs text-[#2DD4BF] mt-0.5">Puncte • Vouchere • Abonamente</p>
-              </div>
-              <img src="Logo.jpeg" alt="BarberZen Logo" class="w-16 h-16 rounded-2xl object-cover border border-[#D49A5A]/40 shrink-0" />
+      </div>
+    </section>
+
+    <section id="rezerva" class="sec book">
+      <div class="wrap">
+        <h2 class="serif">Rezervă o oră</h2>
+        <p class="lead">Trei pași. Confirmarea ajunge pe email.</p>
+        <div class="wiz" id="wiz">
+          <ol class="wiz-steps" id="wiz-steps" aria-label="Pași programare">
+            <li>1. Serviciul</li><li>2. Ziua și ora</li><li>3. Datele tale</li>
+          </ol>
+
+          <div class="pane" id="pane-1">
+            <h3>Ce îți facem?</h3>
+            <div id="svc-list" class="svc" role="radiogroup" aria-label="Serviciu"></div>
+          </div>
+
+          <div class="pane" id="pane-2" hidden>
+            <h3>Alege ziua<small id="day-note"></small></h3>
+            <div id="cal"></div>
+            <div class="ruler-h" id="hours-title">Orele libere</div>
+            <div id="slots" aria-live="polite"></div>
+          </div>
+
+          <div class="pane" id="pane-3" hidden>
+            <h3>Datele tale</h3>
+            <label class="field"><span>Nume și prenume</span><input id="f-name" type="text" autocomplete="name" /></label>
+            <label class="field"><span>Telefon</span><input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0722 123 456" /></label>
+            <label class="field"><span>Email, pentru confirmare</span><input id="f-email" type="email" inputmode="email" autocomplete="email" /></label>
+            <div class="sum">
+              <div><span>Serviciu</span><strong id="sum-svc">-</strong></div>
+              <div><span>Când</span><strong id="sum-when">Alege o oră</strong></div>
+              <div><span>Unde</span><strong>Strada Silvia nr. 9</strong></div>
             </div>
           </div>
+
+          <p id="msg" class="msg" role="alert"></p>
+          <div class="wiz-nav" id="wiz-nav">
+            <button id="back-btn" type="button" class="btn" hidden>Înapoi</button>
+            <button id="next-step" type="button" class="btn btn-foil">Continuă</button>
+          </div>
+          <p id="peek" class="peek"></p>
+
+          <div id="done" class="done" hidden>
+            <div class="done-mark" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 13 9 18 20 6"></polyline></svg>
+            </div>
+            <h2 class="serif">Programare confirmată</h2>
+            <p id="done-text" class="lead"></p>
+            <div class="sum" style="margin-bottom:20px">
+              <div><span>Serviciu</span><strong id="done-svc"></strong></div>
+              <div><span>Când</span><strong id="done-when"></strong></div>
+              <div><span>Unde</span><strong>Strada Silvia nr. 9</strong></div>
+            </div>
+            <button id="ics-btn" type="button" class="btn btn-foil">Adaugă în calendar</button>
+            <button id="again-btn" type="button" class="btn">Fă altă programare</button>
+            <p class="peek" style="text-align:left">Nu mai poți ajunge? Sună la <a href="tel:+40728510009">0728 510 009</a>, ca să eliberăm ora.</p>
+          </div>
+          <noscript><p class="msg">Pentru programare online activează JavaScript sau sună la 0728 510 009.</p></noscript>
         </div>
       </div>
+    </section>
+
+    <section id="abonamente" class="sec">
+      <div class="wrap">
+        <h2 class="serif">Abonamente</h2>
+        <p class="lead">Dacă vii regulat, plătești mai puțin pe ședință. Se activează la salon, după ce ne scrii pe WhatsApp. Fiecare cerc este o ședință.</p>
+        <div class="plans">
+          <article class="plan">
+            <h3>Lunar Modern</h3>
+            <p class="plan-price">160 lei <small>pe lună</small></p>
+            <div class="stamps" style="--cols:4" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <ul>
+              <li>4 tunsori Modern pe lună, adică 40 lei în loc de 50</li>
+              <li>Programare prioritară</li>
+              <li>Valabil de miercuri până vineri</li>
+            </ul>
+            <a class="btn" target="_blank" rel="noopener noreferrer" href="https://wa.me/40728510009?text=Salut%20BarberZen!%20Doresc%20abonamentul%20Lunar%20Modern%20(160%20lei%20%2F%20lun%C4%83).">Cere pe WhatsApp</a>
+          </article>
+          <article class="plan hot">
+            <h3>Zen 6 luni</h3>
+            <p class="plan-price">2.100 lei <small>pentru 6 luni</small></p>
+            <div class="stamps" style="--cols:8" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <ul>
+              <li>Întreținere săptămânală, 24 de ședințe</li>
+              <li>Include pachetul Ultimate, adică 87,50 lei pe ședință în loc de 100</li>
+            </ul>
+            <a class="btn btn-foil" target="_blank" rel="noopener noreferrer" href="https://wa.me/40728510009?text=Salut%20BarberZen!%20Doresc%20abonamentul%20Zen%206%20Luni%20(2100%20lei).">Cere pe WhatsApp</a>
+          </article>
+        </div>
+        <div class="pass">
+          <div class="pass-txt">
+            <h3>BarberZen Pass</h3>
+            <p>Cardul tău digital: puncte, vouchere, abonament activ și istoricul vizitelor, direct pe telefon. Se instalează pe ecran, fără magazin de aplicații.</p>
+          </div>
+          <a class="btn btn-foil" target="_blank" rel="noopener noreferrer" href="https://barberzen.github.io/BarberZen-Apps/">Deschide aplicația</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="locatie" class="sec" style="border-top:1px solid var(--rule-soft)">
+      <div class="wrap loc">
+        <div>
+          <h2 class="serif">Strada Silvia nr. 9, București</h2>
+          <p class="lead" style="margin-bottom:0">Zona Colentina / Doamna Ghica. Programări online sau la telefon.</p>
+          <div class="links">
+            <a href="tel:+40728510009" class="btn btn-foil">Sună: 0728 510 009</a>
+            <a href="https://wa.me/40728510009" target="_blank" rel="noopener noreferrer" class="btn">WhatsApp</a>
+          </div>
+          <div class="info">
+            <a href="mailto:barberzen.oficial@gmail.com">barberzen.oficial@gmail.com</a>
+            <a href="https://maps.app.goo.gl/CHY3ZP2wNWtMAAyr8?g_st=ipc" target="_blank" rel="noopener noreferrer">Deschide în Google Maps</a>
+            <a href="https://barberzen.github.io/BarberZen-Feedback/" target="_blank" rel="noopener noreferrer">Spune-ne cum a fost experiența ta</a>
+          </div>
+        </div>
+        <div id="map-box">
+          <button id="map-btn" type="button" class="map-btn"><span><strong>Arată harta</strong><span>Se încarcă de la Google doar când apeși aici.</span></span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="social">
+        <a href="https://www.instagram.com/barberzen.ro?igsh=Z3ZvZ3cwZHR3ODIx&utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.facebook.com/share/19dk3HcFDM/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://www.tiktok.com/@barberzen.ro?_r=1&_t=ZN-96FAnjEJCOk" target="_blank" rel="noopener noreferrer">TikTok</a>
+      </div>
+      <p>Telefon <a href="tel:+40728510009">0728 510 009</a> &nbsp;|&nbsp; Email <a href="mailto:barberzen.oficial@gmail.com">barberzen.oficial@gmail.com</a></p>
+      <p>© BarberZen București, CUI 52845130</p>
+      <p><a href="confidentialitate.html">Politica de confidențialitate</a> &nbsp;|&nbsp; <a href="cookies.html">Politica de cookies</a> &nbsp;|&nbsp; <a href="https://anpc.ro/" target="_blank" rel="noopener noreferrer">ANPC</a></p>
     </div>
-  </section>
-
-  <section id="aplicatie" class="py-16 sm:py-20 px-4 sm:px-6 max-w-6xl mx-auto">
-    <div class="bz-glass-copper rounded-3xl p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-      <div class="space-y-2 max-w-2xl">
-        <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#2DD4BF]">Aplicație Mobilă • Android & iPhone</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-white">Instalează aplicația BarberZen pe ecranul telefonului</h2>
-        <p class="text-sm text-gray-300 leading-relaxed">Acces instant la programări, vouchere, abonamente și cardul BarberZen Pass.</p>
-      </div>
-      <div class="shrink-0">
-        <a href="https://barberzen.github.io/BarberZen-Apps/" target="_blank" rel="noopener noreferrer" class="btn-copper px-6 py-4 rounded-2xl text-sm inline-flex items-center gap-2">
-          <span>Deschide / Instalează aplicația</span>
-          <span>↗</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section id="locatie" class="py-16 sm:py-24 px-4 sm:px-6 bg-[#0D0F14] border-t border-white/[0.06]">
-    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-8 items-start">
-      <div class="bz-glass rounded-3xl p-7 space-y-4">
-        <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#D49A5A]">Locație & Program</span>
-        <h2 class="text-3xl font-bold text-white">Strada Silvia nr. 9, București</h2>
-        <p class="text-sm text-gray-300">Zona Colentina / Doamna Ghica • Programări online și telefonic.</p>
-        <div class="space-y-2 text-sm text-gray-300 pt-2">
-          <div class="flex justify-between border-b border-white/[0.06] pb-2"><span>Miercuri – Sâmbătă</span><strong class="text-white">10:00 – 21:00</strong></div>
-          <div class="flex justify-between border-b border-white/[0.06] pb-2"><span>Duminică</span><strong class="text-white">10:00 – 18:00</strong></div>
-          <div class="flex justify-between"><span>Luni – Marți</span><strong class="text-gray-400">Închis</strong></div>
-        </div>
-        <div class="pt-3 flex flex-wrap gap-3">
-          <a href="tel:+40728510009" class="px-5 py-3 rounded-xl bg-white/[0.06] border border-white/10 text-xs font-bold text-white">Sună: 0728 510 009</a>
-          <a href="https://wa.me/40728510009" target="_blank" rel="noopener noreferrer" class="btn-copper px-5 py-3 rounded-xl text-xs">WhatsApp</a>
-        </div>
-        <div class="pt-2 space-y-2 text-sm text-gray-300">
-          <p>Email: <a href="mailto:barberzen.oficial@gmail.com" class="text-[#D49A5A] hover:underline">barberzen.oficial@gmail.com</a></p>
-          <p><a href="https://maps.app.goo.gl/CHY3ZP2wNWtMAAyr8?g_st=ipc" target="_blank" rel="noopener noreferrer" class="text-[#D49A5A] hover:underline">Deschide în Google Maps ↗</a></p>
-        </div>
-        <div class="pt-1 flex flex-wrap gap-2.5 text-xs font-bold">
-          <a href="https://www.instagram.com/barberzen.ro?igsh=Z3ZvZ3cwZHR3ODIx&utm_source=qr" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-white/[0.06] border border-white/10 text-white hover:border-[#D49A5A]/50">Instagram</a>
-          <a href="https://www.facebook.com/share/19dk3HcFDM/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-white/[0.06] border border-white/10 text-white hover:border-[#D49A5A]/50">Facebook</a>
-          <a href="https://www.tiktok.com/@barberzen.ro?_r=1&_t=ZN-96FAnjEJCOk" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-white/[0.06] border border-white/10 text-white hover:border-[#D49A5A]/50">TikTok</a>
-        </div>
-        <a href="https://barberzen.github.io/BarberZen-Feedback/" target="_blank" rel="noopener noreferrer" class="inline-block text-sm font-bold text-[#fbbc05] hover:underline">⭐ Spune-ne cum a fost experiența ta!</a>
-      </div>
-
-      <div class="bz-glass rounded-3xl p-7 space-y-4">
-        <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#2DD4BF]">Rezervare Directă</span>
-        <h3 class="text-2xl font-bold text-white">Alege data și ora liberă</h3>
-        <p class="text-sm text-gray-400">Completezi numele, telefonul și emailul, iar programarea intră direct în calendar și primești confirmare pe email.</p>
-        <button type="button" onclick="openBookingModal()" class="btn-copper w-full py-4 rounded-2xl text-sm cursor-pointer">Deschide formularul de programare →</button>
-        <iframe title="Harta BarberZen" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2847.7944657753965!2d26.131828399999996!3d44.457885600000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40b1f9c07d72997b%3A0xa0926535b8df952e!2sBarberZen!5e0!3m2!1sro!2sro!4v1778528782326!5m2!1sro!2sro" class="w-full h-64 rounded-2xl border-0 mt-2" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
-      </div>
-    </div>
-  </section>
-
-  <footer class="py-8 px-4 text-center text-xs text-gray-400 border-t border-white/[0.06] space-y-2">
-    <p>📞 <a href="tel:+40728510009" class="hover:text-white">0728 510 009</a> | 📧 <a href="mailto:barberzen.oficial@gmail.com" class="hover:text-white">barberzen.oficial@gmail.com</a></p>
-    <p>© BarberZen București — CUI 52845130</p>
-    <p>
-      <a href="confidentialitate.html" class="underline hover:text-white">Politica de confidențialitate</a> |
-      <a href="cookies.html" class="underline hover:text-white">Politica de cookies</a> |
-      <a href="https://anpc.ro/" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">ANPC</a>
-    </p>
   </footer>
 
-  <!-- ================= MODAL PROGRAMARE ================= -->
-  <div id="booking-modal" class="fixed inset-0 z-50 hidden bg-black/85 items-center justify-center p-4">
-    <div class="modal-solid rounded-3xl max-w-md w-full p-5 sm:p-6 space-y-3 max-h-[92dvh] overflow-y-auto">
-      <div class="flex items-center justify-between">
-        <h3 id="modal-title" class="text-xl font-bold text-white">Programare BarberZen</h3>
-        <button type="button" onclick="closeBookingModal()" class="w-9 h-9 rounded-full bg-white/[0.07] text-gray-200 font-bold cursor-pointer">✕</button>
-      </div>
-      <p id="modal-subtitle" class="text-xs text-[#D49A5A] font-semibold">Pachet selectat: Modern (50 lei • 30 min)</p>
-
-      <div>
-        <label for="modal-service" class="block text-[11px] text-gray-300 mb-1">Alege serviciul</label>
-        <select id="modal-service" onchange="onModalServiceChange()" class="bz-select w-full px-3.5 py-3 rounded-xl bg-[#0D0F14] border border-white/15 text-xs font-semibold text-white focus:outline-none focus:border-[#D49A5A]">
-          <option value="basic">Basic — 35 lei (20 min • Tuns clasic sau Barbă)</option>
-          <option value="modern" selected>Modern — 50 lei (30 min • Skin Fade & Styling)</option>
-          <option value="premium">Premium — 75 lei (40 min • Tuns, Spălat, Masaj & Styling)</option>
-          <option value="ultimate">Ultimate — 100 lei (50 min • Ritual complet)</option>
-        </select>
-      </div>
-
-      <input id="site-client-name" type="text" placeholder="Numele și prenumele tău *" class="w-full px-4 py-3 rounded-xl bg-[#0D0F14] border border-white/15 text-sm text-white focus:outline-none focus:border-[#D49A5A]" />
-      <input id="site-client-phone" type="tel" placeholder="Număr de telefon (ex: 0722123456) *" class="w-full px-4 py-3 rounded-xl bg-[#0D0F14] border border-white/15 text-sm text-white focus:outline-none focus:border-[#D49A5A]" />
-      <input id="site-client-email" type="email" placeholder="Adresa de email (pentru confirmare) *" class="w-full px-4 py-3 rounded-xl bg-[#0D0F14] border border-white/15 text-sm text-white focus:outline-none focus:border-[#D49A5A]" />
-
-      <div class="rounded-2xl bg-[#0D0F14]/90 border border-white/10 p-3 space-y-2">
-        <div class="flex items-center justify-between gap-2 text-[11px]">
-          <span class="font-bold uppercase tracking-wider text-gray-300">Alege ziua</span>
-          <span id="site-day-status-badge" class="font-semibold text-[#2DD4BF] truncate">Deschis</span>
-        </div>
-        <div id="site-days-strip" class="select-none"></div>
-      </div>
-
-      <div>
-        <label for="site-booking-time" class="block text-[11px] text-gray-300 mb-1">Ora liberă (din calendar + lanț pachete)</label>
-        <select id="site-booking-time" onchange="onSiteTimeSelectChange()" class="bz-select w-full px-3.5 py-3 rounded-xl bg-[#0D0F14] border border-white/15 text-xs font-semibold text-white focus:outline-none focus:border-[#D49A5A]"></select>
-      </div>
-
-      <div id="site-booking-success-banner" class="hidden rounded-2xl bg-emerald-500/15 border border-emerald-400/50 p-3.5 text-xs text-emerald-300 font-bold leading-relaxed">
-        PROGRAMAREA DVS. A FOST EFECTUATĂ CU SUCCES
-      </div>
-      <p id="site-booking-msg" class="text-xs text-[#2DD4BF] min-h-[16px]"></p>
-
-      <button id="site-submit-booking-btn" type="button" onclick="submitSiteBooking()" class="btn-copper w-full py-3.5 rounded-2xl text-sm cursor-pointer">Confirmă programarea</button>
-    </div>
-  </div>
-
-  <div id="subscription-modal" class="fixed inset-0 z-50 hidden bg-black/85 items-center justify-center p-4">
-    <div class="modal-solid rounded-3xl max-w-md w-full p-6 space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 id="sub-modal-title" class="text-xl font-bold text-white">Solicitare Abonament</h3>
-        <button type="button" onclick="closeSubscriptionModal()" class="w-9 h-9 rounded-full bg-white/[0.07] text-gray-200 font-bold cursor-pointer">✕</button>
-      </div>
-      <p id="sub-modal-subtitle" class="text-xs text-gray-300"></p>
-      <a id="sub-modal-wa-link" href="https://wa.me/40728510009" target="_blank" rel="noopener noreferrer" class="btn-copper w-full py-3.5 rounded-2xl text-sm flex items-center justify-center gap-2">
-        <span>Continuă pe WhatsApp</span>
-        <span>↗</span>
-      </a>
-    </div>
-  </div>
-
   <script>
+    "use strict";
     const CALENDAR_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxypMPpDGEQnkfsG5JWHszuSALFZde533Jh7I0d-tgIvBtK5ErvbYV8pNvEBD8uiCvf/exec";
-    // Unele medii (iframe/preview/browsere integrate) interceptează fetch și nu pot clona obiecte Headers
+    const SUPABASE_URL = "https://vietdqcdjvkzuvzgzulw.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_ao60EdgD6Y9GmuRYHow1uA_Crd1q72V";
+    const MAP_SRC = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2847.7944657753965!2d26.131828399999996!3d44.457885600000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40b1f9c07d72997b%3A0xa0926535b8df952e!2sBarberZen!5e0!3m2!1sro!2sro!4v1778528782326!5m2!1sro!2sro";
+
     function bzSafeFetch(input, init) {
       init = init || {};
       if (typeof Headers !== "undefined" && init.headers instanceof Headers) {
@@ -681,544 +457,378 @@
       if (typeof Request !== "undefined" && input instanceof Request) input = input.url;
       return fetch(input, init);
     }
-    const SITE_SB = (window.supabase && typeof window.supabase.createClient === "function")
-      ? window.supabase.createClient(
-          "https://vietdqcdjvkzuvzgzulw.supabase.co",
-          "sb_publishable_ao60EdgD6Y9GmuRYHow1uA_Crd1q72V", { global: { fetch: bzSafeFetch } }
-        )
-      : null;
 
-    const WORK_SCHEDULE = {
-      0: { start: "10:00", end: "18:00" },
-      1: null,
-      2: null,
-      3: { start: "10:00", end: "21:00" },
-      4: { start: "10:00", end: "21:00" },
-      5: { start: "10:00", end: "21:00" },
-      6: { start: "10:00", end: "21:00" }
-    };
+    let SB = null;
+    const WORK = { 0: { start: "10:00", end: "18:00" }, 1: null, 2: null, 3: { start: "10:00", end: "21:00" }, 4: { start: "10:00", end: "21:00" }, 5: { start: "10:00", end: "21:00" }, 6: { start: "10:00", end: "21:00" } };
+    const DAY_NAMES = ["duminică", "luni", "marți", "miercuri", "joi", "vineri", "sâmbătă"];
+    const MONTHS = ["Ianuarie", "Februarie", "Martie", "Aprilie", "Mai", "Iunie", "Iulie", "August", "Septembrie", "Octombrie", "Noiembrie", "Decembrie"];
 
-    const PACKAGES_MAP = {
-      basic: { name: "Basic", price: 35, duration: 20, label: "Basic — 35 lei (20 min)", durationText: "Durată: 20 min • Str. Silvia nr. 9" },
-      modern: { name: "Modern", price: 50, duration: 30, label: "Modern — 50 lei (30 min)", durationText: "Durată: 30 min • Str. Silvia nr. 9" },
-      premium: { name: "Premium", price: 75, duration: 40, label: "Premium — 75 lei (40 min)", durationText: "Durată: 40 min • Str. Silvia nr. 9" },
-      ultimate: { name: "Ultimate", price: 100, duration: 50, label: "Ultimate — 100 lei (50 min)", durationText: "Durată: 50 min • Str. Silvia nr. 9" }
-    };
-
-    const LOOKBOOK_ITEMS = [
-      { id: 1, title: "Skin Fade & Contur Brici", category: "fade", pkg: "modern", tag: "Modern • 50 lei" },
-      { id: 2, title: "Taper Fade Curat", category: "fade", pkg: "modern", tag: "Modern • 50 lei" },
-      { id: 3, title: "Textured Crop", category: "crop", pkg: "modern", tag: "Modern • 50 lei" },
-      { id: 4, title: "Ritual Complet Tuns + Barbă", category: "beard", pkg: "ultimate", tag: "Ultimate • 100 lei" },
-      { id: 5, title: "Tuns Clasic din Foarfecă", category: "classic", pkg: "basic", tag: "Basic • 35 lei" },
-      { id: 6, title: "Fade + Spălat & Styling", category: "fade", pkg: "premium", tag: "Premium • 75 lei" }
+    const PACKAGES = [
+      { key: "basic", name: "Basic", price: 35, min: 20, short: "Tuns clasic sau barbă", desc: "Tuns clasic SAU barbă (tuns barbă și contur)." },
+      { key: "modern", name: "Modern", price: 50, min: 30, short: "Skin fade, taper fade sau crop", tag: "Cel mai ales", desc: "Skin Fade, Taper Fade sau Crop texturat, finisaj cu shaver și contur brici." },
+      { key: "premium", name: "Premium", price: 75, min: 40, short: "Tuns, spălat, masaj și styling", desc: "Tuns, spălat și masaj relaxant, styling." },
+      { key: "ultimate", name: "Ultimate", price: 100, min: 50, short: "Ritual complet, cu barbă", desc: "Tuns personalizat, spălat și masaj relaxant, îngrijirea completă a bărbii și styling final." }
+    ];
+    const PKG = {};
+    PACKAGES.forEach((p) => { PKG[p.key] = p; });
+    const STYLES = [
+      { label: "Skin fade", pkg: "modern" }, { label: "Taper fade", pkg: "modern" }, { label: "Textured crop", pkg: "modern" },
+      { label: "Tuns clasic cu foarfeca", pkg: "basic" }, { label: "Fade, spălat și styling", pkg: "premium" }, { label: "Tuns și barbă, ritual complet", pkg: "ultimate" }
     ];
 
-    function buildSiteDays() {
-      const names = ["Dum", "Lun", "Mar", "Mie", "Joi", "Vin", "Sâm"];
-      const months = ["ian", "feb", "mar", "apr", "mai", "iun", "iul", "aug", "sept", "oct", "nov", "dec"];
-      const now = new Date();
-      const list = [];
+    const $ = (id) => document.getElementById(id);
+    const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    function t2m(hhmm) {
+      if (!hhmm || typeof hhmm !== "string") return 0;
+      const p = hhmm.split(":"), h = parseInt(p[0], 10), m = parseInt(p[1], 10);
+      return (isNaN(h) ? 0 : h) * 60 + (isNaN(m) ? 0 : m);
+    }
+    function m2t(total) { return String(Math.floor(total / 60)).padStart(2, "0") + ":" + String(total % 60).padStart(2, "0"); }
+    function isoLocal(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+    function minutesNowIfToday(iso) { const n = new Date(); return isoLocal(n) === iso ? n.getHours() * 60 + n.getMinutes() + 15 : 0; }
+    function longDate(iso) { return new Date(iso + "T12:00:00").toLocaleDateString("ro-RO", { weekday: "long", day: "numeric", month: "long" }); }
+    function shortDay(iso, idx) {
+      if (idx === 0) return "azi";
+      if (idx === 1) return "mâine";
+      return new Date(iso + "T12:00:00").toLocaleDateString("ro-RO", { weekday: "long", day: "numeric", month: "long" });
+    }
+
+    function buildDays() {
+      const out = [], now = new Date();
       for (let i = 0; i < 60; i++) {
         const d = new Date(now);
         d.setDate(now.getDate() + i);
-        const dow = d.getDay();
-        let sched = WORK_SCHEDULE[dow];
-        if (i === 0 && sched && now.getHours()*60 + now.getMinutes() + 35 > timeToMinutes(sched.end)) sched = null;
-        const yyyy = d.getFullYear();
-        const mm = String(d.getMonth() + 1).padStart(2, "0");
-        const dd = String(d.getDate()).padStart(2, "0");
-        list.push({
-          index: i,
-          isoDate: `${yyyy}-${mm}-${dd}`,
-          closed: !sched,
-          hoursLabel: sched ? `${sched.start}–${sched.end}` : "Închis",
-          dayName: i === 0 ? "Azi" : (i === 1 ? "Mâine" : names[dow]),
-          dateLabel: `${d.getDate()} ${months[d.getMonth()]}`
-        });
+        let sched = WORK[d.getDay()] || null;
+        if (i === 0 && sched && now.getHours() * 60 + now.getMinutes() + 35 > t2m(sched.end)) sched = null;
+        out.push({ index: i, iso: isoLocal(d), closed: !sched, sched: sched });
       }
-      return list;
+      return out;
     }
+    let DAYS = buildDays();
+    const st = { pkg: "modern", day: Math.max(0, DAYS.findIndex((d) => !d.closed)), slot: null, busy: [], loading: false, view: null, submitting: false, last: null, step: 1 };
+    const activeDay = () => DAYS[st.day] || DAYS[0];
 
-    const SITE_DAYS = buildSiteDays();
-    let selectedSiteDayIndex = (() => {
-      const firstOpen = SITE_DAYS.findIndex((x) => !x.closed);
-      return firstOpen >= 0 ? firstOpen : 0;
-    })();
-    let siteCalView = null;
-    let selectedSiteSlot = null;
-    let siteBusyIntervals = [];
-    let isUpdatingSiteSelect = false;
-
-    function timeToMinutes(hhmm) {
-      if (!hhmm || typeof hhmm !== "string") return 0;
-      const parts = hhmm.split(":");
-      const h = parseInt(parts[0], 10);
-      const m = parseInt(parts[1], 10);
-      return (Number.isNaN(h) ? 0 : h) * 60 + (Number.isNaN(m) ? 0 : m);
-    }
-
-    function minutesToTime(totalMin) {
-      const h = Math.floor(totalMin / 60);
-      const m = totalMin % 60;
-      return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
-    }
-
-    async function fetchGoogleCalendarBusy(isoDateStr) {
-      if (!CALENDAR_WEBHOOK_URL || !isoDateStr) return [];
-      try {
-        const res = await fetch(`${CALENDAR_WEBHOOK_URL}?date=${encodeURIComponent(isoDateStr)}`);
-        if (!res.ok) return [];
-        const json = await res.json();
-        if (!json || !json.ok || !Array.isArray(json.busy)) return [];
-        return json.busy
-          .map((item) => {
-            const s = timeToMinutes(item.start);
-            const e = timeToMinutes(item.end);
-            return e > s ? { start: s, end: e } : null;
-          })
-          .filter(Boolean);
-      } catch (_e) {
-        return [];
-      }
-    }
-
-    function minutesNowIfToday(isoDate) {
-      const n = new Date();
-      const iso = `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}-${String(n.getDate()).padStart(2,"0")}`;
-      return iso === isoDate ? n.getHours()*60 + n.getMinutes() + 15 : 0;
-    }
-
-    function computeChainedSlots(isoDateStr, durationMin, busyIntervals) {
-      const [y, m, d] = isoDateStr.split("-").map((n) => parseInt(n, 10));
-      const dayOfWeek = new Date(Date.UTC(y, (m || 1) - 1, d || 1, 12, 0, 0)).getUTCDay();
-      const schedule = WORK_SCHEDULE[dayOfWeek];
-      if (!schedule) return [];
-      const workStart = timeToMinutes(schedule.start);
-      const workEnd = timeToMinutes(schedule.end);
-      const dur = parseInt(durationMin, 10) || 30;
-      const minStart = minutesNowIfToday(isoDateStr);
-      const busy = (busyIntervals || []).slice().sort((a, b) => a.start - b.start);
+    function chainedSlots(iso, dur, busyList) {
+      const y = parseInt(iso.slice(0, 4), 10), m = parseInt(iso.slice(5, 7), 10), d = parseInt(iso.slice(8, 10), 10);
+      const sched = WORK[new Date(Date.UTC(y, m - 1, d, 12)).getUTCDay()];
+      if (!sched) return [];
+      const end = t2m(sched.end), minStart = minutesNowIfToday(iso);
+      const busy = (busyList || []).slice().sort((a, b) => a.start - b.start);
       const out = [];
-      let cursor = workStart;
-      while (cursor + dur <= workEnd) {
-        const overlap = busy.find((iv) => cursor < iv.end && (cursor + dur) > iv.start);
-        if (overlap) { cursor = overlap.end; continue; }
-        if (cursor >= minStart) out.push(cursor);
-        cursor += 20;
+      let t = t2m(sched.start);
+      while (t + dur <= end) {
+        const hit = busy.find((iv) => t < iv.end && t + dur > iv.start);
+        if (hit) { t = hit.end; continue; }
+        if (t >= minStart) out.push(t);
+        t += 20;
       }
-      return out.map(minutesToTime);
+      return out.map(m2t);
     }
 
-    function shiftSiteMonth(delta) {
-      const ym = (iso) => ({ y: parseInt(iso.slice(0, 4), 10), m: parseInt(iso.slice(5, 7), 10) - 1 });
-      let { y, m } = siteCalView || ym((SITE_DAYS[selectedSiteDayIndex] || SITE_DAYS[0]).isoDate);
-      m += delta;
-      if (m < 0) { m = 11; y--; }
-      if (m > 11) { m = 0; y++; }
-      siteCalView = { y, m };
-      renderSiteDaysStrip();
-    }
-
-    function scrollSiteDays(delta) {
-      const strip = document.getElementById("site-days-strip");
-      if (strip) strip.scrollBy({ left: delta, behavior: "smooth" });
-    }
-
-    function enableDragScroll(el) {
-      if (!el) return;
-      let isDown = false;
-      let startX = 0;
-      let scrollLeft = 0;
-      el.addEventListener("mousedown", (e) => {
-        if (e.target.closest("button")) return;
-        isDown = true;
-        el.classList.add("cursor-grabbing");
-        startX = e.pageX - el.offsetLeft;
-        scrollLeft = el.scrollLeft;
-      });
-      window.addEventListener("mouseup", () => {
-        isDown = false;
-        el.classList.remove("cursor-grabbing");
-      });
-      el.addEventListener("mousemove", (e) => {
-        if (!isDown) return;
-        e.preventDefault();
-        const x = e.pageX - el.offsetLeft;
-        el.scrollLeft = scrollLeft - (x - startX) * 1.4;
-      });
-    }
-
-    function renderSiteDaysStrip() {
-      const strip = document.getElementById("site-days-strip");
-      const x = strip ? strip.scrollLeft : 0;
-      renderSiteDaysStripInner();
-      if (strip) strip.scrollLeft = x;
-    }
-
-    function renderSiteDaysStripInner() {
-      const strip = document.getElementById("site-days-strip");
-      const badge = document.getElementById("site-day-status-badge");
-      if (!strip) return;
-
-      const activeDay = SITE_DAYS[selectedSiteDayIndex] || SITE_DAYS[0];
-      if (badge) {
-        badge.textContent = activeDay.closed
-          ? `${activeDay.dateLabel} • Închis`
-          : `${activeDay.dateLabel} • Deschis (${activeDay.hoursLabel})`;
-        badge.className = activeDay.closed
-          ? "font-semibold text-rose-400 truncate"
-          : "font-semibold text-[#2DD4BF] truncate";
-      }
-
-      const MONTHS = ["Ianuarie","Februarie","Martie","Aprilie","Mai","Iunie","Iulie","August","Septembrie","Octombrie","Noiembrie","Decembrie"];
-      const DOW = ["Lu", "Ma", "Mi", "Jo", "Vi", "Sâ", "Du"];
-      const ym = (iso) => ({ y: parseInt(iso.slice(0, 4), 10), m: parseInt(iso.slice(5, 7), 10) - 1 });
-      const lo = ym(SITE_DAYS[0].isoDate), hi = ym(SITE_DAYS[SITE_DAYS.length - 1].isoDate);
-      if (!siteCalView) siteCalView = ym(activeDay.isoDate);
-      const { y, m } = siteCalView;
-      const cur = y * 12 + m;
-      const byIso = {};
-      SITE_DAYS.forEach((d) => { byIso[d.isoDate] = d; });
-      const offset = (new Date(y, m, 1).getDay() + 6) % 7;
-      const total = new Date(y, m + 1, 0).getDate();
-
-      let cells = DOW.map((n) => `<div class="text-center text-[10px] font-bold text-gray-500 pb-1">${n}</div>`).join("");
-      for (let i = 0; i < offset; i++) cells += `<div></div>`;
-      for (let day = 1; day <= total; day++) {
-        const iso = `${y}-${String(m + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-        const d = byIso[iso];
-        const base = "aspect-square rounded-lg flex items-center justify-center text-sm";
-        if (!d) { cells += `<div class="${base} text-gray-600">${day}</div>`; continue; }
-        if (d.closed) { cells += `<div class="${base} text-rose-300/40 line-through">${day}</div>`; continue; }
-        const isSel = d.index === selectedSiteDayIndex;
-        const cls = isSel
-          ? "bg-[#D49A5A] text-[#0A0B0E] font-extrabold border border-[#D49A5A]"
-          : "bg-white/[0.05] text-gray-100 font-semibold border " + (d.index === 0 ? "border-[#2DD4BF]" : "border-white/10") + " hover:border-[#D49A5A]/60";
-        cells += `<button type="button" onclick="selectSiteDay(${d.index})" class="${base} ${cls} cursor-pointer">${day}</button>`;
-      }
-
-      strip.innerHTML = `
-        <div class="flex items-center justify-between mb-2">
-          <button type="button" onclick="shiftSiteMonth(-1)" aria-label="Luna anterioară" ${cur <= lo.y * 12 + lo.m ? "disabled" : ""} class="w-8 h-8 rounded-full bg-white/[0.07] text-gray-200 disabled:opacity-25 cursor-pointer">‹</button>
-          <span class="text-sm font-bold text-white">${MONTHS[m]} ${y}</span>
-          <button type="button" onclick="shiftSiteMonth(1)" aria-label="Luna următoare" ${cur >= hi.y * 12 + hi.m ? "disabled" : ""} class="w-8 h-8 rounded-full bg-white/[0.07] text-gray-200 disabled:opacity-25 cursor-pointer">›</button>
-        </div>
-        <div class="grid grid-cols-7 gap-1">${cells}</div>
-        <p class="text-[10px] text-gray-500 mt-2">Zilele tăiate sunt închise.</p>`;
-    }
-
-    function syncSiteSlotDropdown() {
-      if (isUpdatingSiteSelect) return;
-      isUpdatingSiteSelect = true;
-
+    async function gcalBusy(iso) {
       try {
-        const activeDay = SITE_DAYS[selectedSiteDayIndex] || SITE_DAYS[0];
-        const sel = document.getElementById("site-booking-time");
-        const msg = document.getElementById("site-booking-msg");
-        if (!activeDay || !sel) return;
-
-        if (activeDay.closed) {
-          selectedSiteSlot = null;
-          sel.innerHTML = `<option value="">Salonul este închis în această zi</option>`;
-          if (msg) msg.textContent = "Alege o zi marcată ca deschisă din chenarul de mai sus.";
-          return;
-        }
-
-        const pkg = getSelectedPackage();
-        const free = computeChainedSlots(activeDay.isoDate, pkg.duration, siteBusyIntervals, selectedSiteSlot);
-        if (!free.length) {
-          selectedSiteSlot = null;
-          sel.innerHTML = `<option value="">Nu mai sunt ore disponibile</option>`;
-          if (msg) msg.textContent = "Nu mai sunt intervale libere pentru durata acestui pachet în ziua selectată.";
-          return;
-        }
-
-        if (!free.includes(selectedSiteSlot)) {
-          selectedSiteSlot = free[0];
-        }
-
-        if (msg) msg.textContent = "";
-        sel.innerHTML = free.map((s) => `<option value="${s}">${s}</option>`).join("");
-        sel.value = selectedSiteSlot;
-      } finally {
-        isUpdatingSiteSelect = false;
-      }
+        const res = await fetch(CALENDAR_WEBHOOK_URL + "?date=" + encodeURIComponent(iso));
+        if (!res.ok) return [];
+        const j = await res.json();
+        if (!j || !j.ok || !Array.isArray(j.busy)) return [];
+        return j.busy.map((i) => ({ start: t2m(i.start), end: t2m(i.end) })).filter((iv) => iv.end > iv.start);
+      } catch (_e) { return []; }
     }
-
-    function onSiteTimeSelectChange() {
-      if (isUpdatingSiteSelect) return;
-      const sel = document.getElementById("site-booking-time");
-      selectedSiteSlot = sel ? sel.value : null;
-      syncSiteSlotDropdown();
-    }
-
-    function onQuickServiceChange() {
-      updateQuickSummary();
-      syncSiteSlotDropdown();
-    }
-
-    async function selectSiteDay(idx) {
-      const dayObj = SITE_DAYS[idx];
-      if (!dayObj || dayObj.closed) return;
-      selectedSiteDayIndex = idx;
-      selectedSiteSlot = null;
-      renderSiteDaysStrip();
-      await loadSiteBookedSlots();
-    }
-
-    function toggleMobileMenu() {
-      const menu = document.getElementById("mobile-menu");
-      const openIcon = document.getElementById("menu-icon-open");
-      const closeIcon = document.getElementById("menu-icon-close");
-      const isHidden = menu.classList.contains("hidden");
-      menu.classList.toggle("hidden", !isHidden);
-      openIcon.classList.toggle("hidden", isHidden);
-      closeIcon.classList.toggle("hidden", !isHidden);
-    }
-
-    function closeMobileMenu() {
-      document.getElementById("mobile-menu").classList.add("hidden");
-      document.getElementById("menu-icon-open").classList.remove("hidden");
-      document.getElementById("menu-icon-close").classList.add("hidden");
-    }
-
-    function getSelectedPackage() {
-      const svcKey = (document.getElementById("quick-service")?.value) || "modern";
-      return PACKAGES_MAP[svcKey] || PACKAGES_MAP.modern;
-    }
-
-    function updateQuickSummary() {
-      const pkg = getSelectedPackage();
-      document.getElementById("quick-duration").textContent = pkg.durationText;
-      document.getElementById("quick-price").textContent = `${pkg.price} lei`;
-      document.getElementById("modal-subtitle").textContent = `Pachet selectat: ${pkg.label}`;
-      const qs = document.getElementById("quick-service");
-      const ms = document.getElementById("modal-service");
-      if (ms && qs && ms.value !== qs.value) ms.value = qs.value;
-    }
-
-    // serviciul ales în fereastra de programare: sincronizează cardul de sus, prețul și orele libere
-    function onModalServiceChange() {
-      const ms = document.getElementById("modal-service");
-      const qs = document.getElementById("quick-service");
-      if (ms && qs && PACKAGES_MAP[ms.value]) qs.value = ms.value;
-      updateQuickSummary();
-      syncSiteSlotDropdown();
-    }
-
-    async function fetchBreakBusy(client, isoDate) {
-      if (!client || !isoDate) return [];
+    async function dbBusy(iso) {
+      if (!SB) return [];
       try {
-        const { data, error } = await client.from("breaks").select("start_time, end_time").eq("break_date", isoDate);
+        const { data } = await SB.rpc("get_busy_slots", { p_date: iso });
+        return (data || []).map((b) => { const s = t2m(b.booking_time); return { start: s, end: s + (parseInt(b.duration_min, 10) || 30) }; });
+      } catch (_e) { return []; }
+    }
+    async function breakBusy(iso) {
+      if (!SB) return [];
+      try {
+        const { data, error } = await SB.from("breaks").select("start_time, end_time").eq("break_date", iso);
         if (error || !Array.isArray(data)) return [];
-        return data.map(r => ({ start: timeToMinutes(r.start_time), end: timeToMinutes(r.end_time) })).filter(iv => iv.end > iv.start);
+        return data.map((r) => ({ start: t2m(r.start_time), end: t2m(r.end_time) })).filter((iv) => iv.end > iv.start);
       } catch (_e) { return []; }
     }
 
-    let siteReqId = 0;
-    const siteBusyCache = {}; // iso -> { t, busy } valabil 45 s, ca schimbarea zilei să fie instantanee
+    const cache = {};
+    function getBusy(iso) {
+      const hit = cache[iso];
+      if (hit && Date.now() - hit.t < 45000) return hit.p;
+      const p = Promise.all([gcalBusy(iso), dbBusy(iso), breakBusy(iso)]).then((a) => [].concat(a[0], a[1], a[2]));
+      cache[iso] = { t: Date.now(), p: p };
+      return p;
+    }
+    let reqId = 0;
+    async function loadBusy() {
+      const id = ++reqId, d = activeDay();
+      if (d.closed) { st.busy = []; st.loading = false; renderHours(); return; }
+      st.loading = true; renderHours();
+      const busy = await getBusy(d.iso);
+      if (id !== reqId) return;
+      st.busy = busy; st.loading = false;
+      renderHours();
+    }
 
-    async function loadSiteBookedSlots() {
-      const reqId = ++siteReqId;
-      const activeDay = SITE_DAYS[selectedSiteDayIndex] || SITE_DAYS[0];
-      let busy = [];
-      if (activeDay && !activeDay.closed) {
-        const hit = siteBusyCache[activeDay.isoDate];
-        if (hit && Date.now() - hit.t < 45000) {
-          busy = hit.busy;
-        } else {
-          const msg = document.getElementById("site-booking-msg");
-          const sel = document.getElementById("site-booking-time");
-          if (msg) msg.textContent = "Se încarcă orele libere...";
-          if (sel) sel.innerHTML = `<option value="">Se încarcă...</option>`;
-          const dbP = SITE_SB
-            ? SITE_SB.rpc("get_busy_slots", { p_date: activeDay.isoDate })
-                .then(({ data }) => (data || []).map((b) => { const s = timeToMinutes(b.booking_time); return { start: s, end: s + (parseInt(b.duration_min, 10) || 30) }; }))
-                .catch(() => [])
-            : Promise.resolve([]);
-          const [gcal, db, brk] = await Promise.all([
-            fetchGoogleCalendarBusy(activeDay.isoDate),
-            dbP,
-            fetchBreakBusy(SITE_SB, activeDay.isoDate)
-          ]);
-          busy = [...gcal, ...db, ...brk];
-          siteBusyCache[activeDay.isoDate] = { t: Date.now(), busy };
+    /* prima oră liberă */
+    let nextPick = null, nextReq = 0;
+    async function findNext() {
+      const id = ++nextReq;
+      $("next-btn").disabled = true; nextPick = null;
+      $("next-when").textContent = "Caut..."; $("next-meta").textContent = "Verific calendarul salonului.";
+      const p = PKG[st.pkg];
+      let tried = 0;
+      for (let i = 0; i < DAYS.length && tried < 6; i++) {
+        const d = DAYS[i];
+        if (d.closed) continue;
+        tried++;
+        const busy = await getBusy(d.iso);
+        if (id !== nextReq) return;
+        const free = chainedSlots(d.iso, p.min, busy);
+        if (free.length) {
+          nextPick = { idx: i, time: free[0] };
+          $("next-when").textContent = shortDay(d.iso, i) + ", " + free[0];
+          $("next-meta").textContent = p.name + ", " + p.price + " lei, " + p.min + " min";
+          $("next-btn").disabled = false;
+          return;
         }
       }
-      if (reqId !== siteReqId) return;
-      siteBusyIntervals = busy;
-      const msg2 = document.getElementById("site-booking-msg");
-      if (msg2 && msg2.textContent === "Se încarcă orele libere...") msg2.textContent = "";
-      syncSiteSlotDropdown();
+      $("next-when").textContent = "Sună-ne";
+      $("next-meta").textContent = "Nu am găsit ore libere în zilele următoare. Sună la 0728 510 009.";
     }
 
-    function openBookingModal() {
-      siteCalView = null;
-      updateQuickSummary();
-      renderSiteDaysStrip();
-      const banner = document.getElementById("site-booking-success-banner");
-      if (banner) banner.classList.add("hidden");
-      const msg = document.getElementById("site-booking-msg");
-      if (msg) msg.textContent = "";
-      const modal = document.getElementById("booking-modal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-      document.body.classList.add("modal-open");
-      loadSiteBookedSlots();
+    /* randare */
+    function renderSvc() {
+      $("svc-list").innerHTML = PACKAGES.map((p) =>
+        `<button type="button" role="radio" aria-checked="${p.key === st.pkg}" class="svc-row" data-key="${p.key}"><span class="svc-name">${p.name}</span><span class="svc-price">${p.price} lei</span><span class="svc-meta">${p.short}, ${p.min} min</span></button>`
+      ).join("");
     }
-
-    function closeBookingModal() {
-      const modal = document.getElementById("booking-modal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-      document.body.classList.remove("modal-open");
+    function renderBoard() {
+      $("board").innerHTML = PACKAGES.map((p) =>
+        `<li><button type="button" class="row" data-pkg="${p.key}"><span class="row-name">${p.name}${p.tag ? `<span class="tag">${p.tag}</span>` : ""}</span><span class="row-price">${p.price} lei</span><span class="row-desc">${p.desc}</span><span class="row-time">${p.min} min</span></button></li>`
+      ).join("");
+      $("chips").innerHTML = STYLES.map((s) => `<button type="button" class="chip" data-pkg="${s.pkg}">${s.label}</button>`).join("");
     }
-
-    function openBookingModalFromQuick() {
-      const choice = document.getElementById("quick-day")?.value;
-      const open = SITE_DAYS.filter((x) => !x.closed);
-      const dow = (x) => new Date(x.isoDate + "T12:00:00").getDay();
-      let pick = null;
-      if (choice === "Astăzi") pick = open.find((x) => x.index === 0);
-      else if (choice === "Mâine") pick = open.find((x) => x.index >= 1);
-      else if (choice === "Weekend") pick = open.find((x) => dow(x) === 6);
-      pick = pick || open[0];
-      if (pick) { selectedSiteDayIndex = pick.index; selectedSiteSlot = null; }
-      openBookingModal();
-    }
-
-    function selectAndBook(pkgKey) {
-      const sel = document.getElementById("quick-service");
-      if (sel && PACKAGES_MAP[pkgKey]) {
-        sel.value = pkgKey;
-        updateQuickSummary();
+    function ym(iso) { return { y: parseInt(iso.slice(0, 4), 10), m: parseInt(iso.slice(5, 7), 10) - 1 }; }
+    function renderCal() {
+      const lo = ym(DAYS[0].iso), hi = ym(DAYS[DAYS.length - 1].iso);
+      if (!st.view) st.view = ym(activeDay().iso);
+      const y = st.view.y, m = st.view.m, cur = y * 12 + m;
+      const byIso = {};
+      DAYS.forEach((d) => { byIso[d.iso] = d; });
+      const offset = (new Date(y, m, 1).getDay() + 6) % 7;
+      const total = new Date(y, m + 1, 0).getDate();
+      let cells = ["Lu", "Ma", "Mi", "Jo", "Vi", "Sâ", "Du"].map((n) => `<div class="cal-dow">${n}</div>`).join("");
+      for (let i = 0; i < offset; i++) cells += "<div></div>";
+      for (let day = 1; day <= total; day++) {
+        const iso = y + "-" + String(m + 1).padStart(2, "0") + "-" + String(day).padStart(2, "0");
+        const d = byIso[iso];
+        if (!d) { cells += `<div class="cal-cell">${day}</div>`; continue; }
+        if (d.closed) { cells += `<div class="cal-cell shut" title="Închis">${day}</div>`; continue; }
+        const cls = "cal-cell open" + (d.index === 0 ? " today" : "") + (d.index === st.day ? " sel" : "");
+        cells += `<button type="button" class="${cls}" data-i="${d.index}" aria-pressed="${d.index === st.day}" aria-label="${esc(longDate(iso))}">${day}</button>`;
       }
-      openBookingModal();
+      $("cal").innerHTML =
+        `<div class="cal-head"><button type="button" class="cal-nav" data-d="-1" aria-label="Luna anterioară"${cur <= lo.y * 12 + lo.m ? " disabled" : ""}>&#8249;</button><div class="cal-title">${MONTHS[m]} ${y}</div><button type="button" class="cal-nav" data-d="1" aria-label="Luna următoare"${cur >= hi.y * 12 + hi.m ? " disabled" : ""}>&#8250;</button></div><div class="cal-grid">${cells}</div>`;
     }
 
-    function openSubscriptionModal(planName, priceText) {
-      const waText = encodeURIComponent(`Salut BarberZen! Doresc solicitarea pentru ${planName} (${priceText}).`);
-      document.getElementById("sub-modal-title").textContent = "Solicitare Abonament";
-      document.getElementById("sub-modal-subtitle").textContent = `${planName} — ${priceText}`;
-      document.getElementById("sub-modal-wa-link").href = `https://wa.me/40728510009?text=${waText}`;
-      const modal = document.getElementById("subscription-modal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
+    function renderHours() {
+      const d = activeDay(), box = $("slots");
+      $("day-note").textContent = longDate(d.iso);
+      $("hours-title").innerHTML = "Orele libere<small>" + esc(longDate(d.iso)) + "</small>";
+      if (d.closed) { st.slot = null; box.innerHTML = `<p class="slot-note">Salonul este închis în ziua aleasă.</p>`; renderSummary(); return; }
+      if (st.loading) { box.innerHTML = `<p class="slot-note">Se încarcă orele libere...</p>`; renderSummary(); return; }
+      const free = chainedSlots(d.iso, PKG[st.pkg].min, st.busy);
+      if (!free.length) { st.slot = null; box.innerHTML = `<p class="slot-note">Nu mai sunt ore libere în această zi pentru acest serviciu. Alege altă zi.</p>`; renderSummary(); return; }
+      if (st.slot && free.indexOf(st.slot) < 0) st.slot = null;
+      const startH = Math.floor(t2m(d.sched.start) / 60), endH = Math.ceil(t2m(d.sched.end) / 60), minStart = minutesNowIfToday(d.iso);
+      let html = "";
+      for (let h = startH; h < endH; h++) {
+        const list = free.filter((s) => Math.floor(t2m(s) / 60) === h);
+        const inner = list.length
+          ? list.map((s) => `<button type="button" class="slot" data-t="${s}" aria-pressed="${s === st.slot}">${s}</button>`).join("")
+          : `<em>${(h + 1) * 60 <= minStart ? "trecut" : "ocupat"}</em>`;
+        html += `<div class="hr"><span class="hr-h">${String(h).padStart(2, "0")}</span><div class="hr-s">${inner}</div></div>`;
+      }
+      box.innerHTML = html;
+      renderSummary();
     }
 
-    function closeSubscriptionModal() {
-      const modal = document.getElementById("subscription-modal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
+    function valid() {
+      const name = $("f-name").value.trim(), phone = $("f-phone").value.trim(), email = $("f-email").value.trim();
+      return { name: name.length >= 2, phone: /^[+0-9][0-9 ()+.-]{8,}$/.test(phone), email: /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email), vals: { name: name, phone: phone, email: email } };
+    }
+    function renderSummary() {
+      const p = PKG[st.pkg], d = activeDay();
+      const when = st.slot && !d.closed ? longDate(d.iso) + ", " + st.slot : "Alege o oră";
+      $("sum-svc").textContent = p.name + ", " + p.price + " lei, " + p.min + " min";
+      $("sum-when").textContent = when;
+      $("peek").textContent = st.step === 1 ? "" : p.name + " · " + p.price + " lei" + (st.slot && !d.closed ? " · " + longDate(d.iso) + ", " + st.slot : "");
     }
 
-    async function submitSiteBooking() {
-      const msg = document.getElementById("site-booking-msg");
-      const banner = document.getElementById("site-booking-success-banner");
-      if (banner) banner.classList.add("hidden");
-
-      if (!SITE_SB) {
-        if (msg) msg.textContent = "Conexiunea la baza de date nu este disponibilă momentan.";
-        return;
+    function renderStatus() {
+      const f = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Bucharest", weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23" });
+      const o = {};
+      f.formatToParts(new Date()).forEach((p) => { o[p.type] = p.value; });
+      const dow = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[o.weekday];
+      const min = parseInt(o.hour, 10) * 60 + parseInt(o.minute, 10);
+      const today = WORK[dow], box = $("status"), txt = $("status-text");
+      if (today && min >= t2m(today.start) && min < t2m(today.end)) { box.classList.add("open"); txt.textContent = "Deschis acum, până la " + today.end; return; }
+      box.classList.remove("open");
+      for (let k = 0; k < 8; k++) {
+        const day = (dow + k) % 7, s = WORK[day];
+        if (s && (k > 0 || min < t2m(s.start))) { txt.textContent = "Închis acum. Deschidem " + (k === 0 ? "azi" : k === 1 ? "mâine" : DAY_NAMES[day]) + " la " + s.start; return; }
       }
+    }
 
-      const activeDay = SITE_DAYS[selectedSiteDayIndex] || SITE_DAYS[0];
-      const name = document.getElementById("site-client-name").value.trim();
-      const phone = document.getElementById("site-client-phone").value.trim();
-      const email = document.getElementById("site-client-email").value.trim();
-      const timeVal = document.getElementById("site-booking-time").value;
-      const pkg = getSelectedPackage();
-
-      if (!activeDay || activeDay.closed) {
-        if (msg) msg.textContent = "Alege o zi în care salonul este deschis.";
-        return;
+    /* pași */
+    function goStep(n) {
+      st.step = n;
+      for (let i = 1; i <= 3; i++) $("pane-" + i).hidden = i !== n;
+      document.querySelectorAll("#wiz-steps li").forEach((li, i) => { li.className = i + 1 < n ? "is-done" : i + 1 === n ? "now" : ""; });
+      $("back-btn").hidden = n === 1;
+      $("next-step").textContent = n === 3 ? "Confirmă programarea" : "Continuă";
+      $("msg").textContent = "";
+      if (n === 2) { renderCal(); loadBusy(); }
+      renderSummary();
+    }
+    function fail(text, focusId) { $("msg").textContent = text; if (focusId && $(focusId)) $(focusId).focus(); }
+    function scrollToBook() { $("rezerva").scrollIntoView({ behavior: "smooth", block: "start" }); }
+    function setPkg(key) {
+      if (!PKG[key]) return;
+      st.pkg = key; renderSvc();
+      if (st.step === 2) loadBusy();
+      renderSummary(); findNext();
+    }
+    function goBook(key) {
+      if ($("done").hidden === false) again(true);
+      if (key) { setPkg(key); goStep(2); } else goStep(st.step);
+      scrollToBook();
+    }
+    function selectDay(i) {
+      const d = DAYS[i];
+      if (!d || d.closed) return;
+      st.day = i; st.slot = null;
+      renderCal(); loadBusy();
+      if (window.innerWidth < 900) $("hours-title").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    function nextStep() {
+      if (st.step === 1) return goStep(2);
+      if (st.step === 2) {
+        if (activeDay().closed) return fail("Alege o zi în care salonul este deschis.");
+        if (!st.slot) return fail("Alege o oră liberă.");
+        goStep(3); $("rezerva").scrollIntoView({ behavior: "smooth", block: "start" }); return;
       }
+      submit();
+    }
 
-      if (!name || !phone || !email || !timeVal) {
-        if (msg) msg.textContent = "Completează numele, telefonul, emailul și alege o oră liberă.";
-        return;
-      }
-
-      if (!/^[+0-9][0-9 ()+.-]{8,}$/.test(phone) || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-        if (msg) msg.textContent = "Verifică telefonul și emailul — par introduse greșit.";
-        return;
-      }
-
-      const btn = document.getElementById("site-submit-booking-btn");
-      btn.disabled = true;
-      btn.textContent = "Se confirmă...";
-
+    async function submit() {
+      if (st.submitting) return;
+      const d = activeDay(), p = PKG[st.pkg], v = valid();
+      $("msg").textContent = "";
+      if (d.closed || !st.slot) { goStep(2); return fail("Alege o zi și o oră liberă."); }
+      if (!v.name) return fail("Scrie numele și prenumele.", "f-name");
+      if (!v.phone) return fail("Scrie un număr de telefon valid.", "f-phone");
+      if (!v.email) return fail("Scrie o adresă de email validă, ca să-ți trimitem confirmarea.", "f-email");
+      if (!SB) return fail("Sistemul de programări nu s-a încărcat. Reîncarcă pagina sau sună la 0728 510 009.");
+      const btn = $("next-step");
+      st.submitting = true; btn.disabled = true; btn.textContent = "Se confirmă...";
       let error = null;
       try {
-        ({ error } = await SITE_SB.rpc("create_booking", {
-        p_source: "site",
-        p_client_name: name,
-        p_client_phone: phone,
-        p_client_email: email,
-        p_package_name: pkg.name,
-        p_price: pkg.price,
-        p_duration_min: pkg.duration,
-        p_booking_date: activeDay.isoDate,
-        p_booking_time: timeVal
-      }));
-      } catch (e) {
-        error = e;
-      }
-
-      btn.disabled = false;
-      btn.textContent = "Confirmă programarea";
-
-      siteBusyCache[activeDay.isoDate] = null;
+        const r = await SB.rpc("create_booking", { p_source: "site", p_client_name: v.vals.name, p_client_phone: v.vals.phone, p_client_email: v.vals.email, p_package_name: p.name, p_price: p.price, p_duration_min: p.min, p_booking_date: d.iso, p_booking_time: st.slot });
+        error = r.error;
+      } catch (e) { error = e; }
+      st.submitting = false; btn.disabled = false; btn.textContent = "Confirmă programarea";
+      cache[d.iso] = null;
       if (error) {
-        if (msg) {
-          const netErr = /failed to fetch|networkerror|load failed/i.test(error.message || "");
-          msg.textContent = netErr
-            ? "Nu s-a putut contacta serverul. Verifică internetul și încearcă din nou sau sună la 0728 510 009."
-            : error.message;
-        }
-        await loadSiteBookedSlots();
+        const m = String(error.message || "");
+        fail(/failed to fetch|networkerror|load failed/i.test(m) ? "Nu s-a putut contacta serverul. Verifică internetul și încearcă din nou sau sună la 0728 510 009." : m);
+        st.slot = null; loadBusy();
         return;
       }
+      st.last = { iso: d.iso, time: st.slot, pkg: p, email: v.vals.email };
+      showDone();
+    }
+    function showDone() {
+      const b = st.last;
+      $("done-text").textContent = "Am trimis confirmarea pe " + b.email + ".";
+      $("done-svc").textContent = b.pkg.name + ", " + b.pkg.price + " lei";
+      $("done-when").textContent = longDate(b.iso) + ", " + b.time;
+      ["wiz-steps", "pane-1", "pane-2", "pane-3", "wiz-nav", "msg", "peek"].forEach((id) => { $(id).hidden = true; });
+      $("done").hidden = false;
+      scrollToBook();
+      findNext();
+    }
+    function again(silent) {
+      st.slot = null; st.last = null;
+      $("done").hidden = true;
+      ["wiz-steps", "wiz-nav", "msg", "peek"].forEach((id) => { $(id).hidden = false; });
+      goStep(1);
+      if (silent !== true) scrollToBook();
+    }
+    function downloadIcs() {
+      const b = st.last;
+      if (!b) return;
+      const stamp = (iso, hm) => iso.replace(/-/g, "") + "T" + hm.replace(":", "") + "00";
+      const endHm = m2t(t2m(b.time) + b.pkg.min);
+      const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//BarberZen//Programare//RO", "BEGIN:VEVENT",
+        "UID:" + stamp(b.iso, b.time) + "-" + b.pkg.key + "@barberzen.ro", "DTSTAMP:" + stamp(isoLocal(new Date()), "0000"),
+        "DTSTART:" + stamp(b.iso, b.time), "DTEND:" + stamp(b.iso, endHm), "SUMMARY:BarberZen - " + b.pkg.name,
+        "LOCATION:Strada Silvia nr. 9\\, București", "DESCRIPTION:Programare " + b.pkg.name + " (" + b.pkg.price + " lei). Telefon salon: 0728 510 009",
+        "BEGIN:VALARM", "TRIGGER:-PT60M", "ACTION:DISPLAY", "DESCRIPTION:Programare BarberZen peste o oră", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+      const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+      const a = document.createElement("a");
+      a.href = url; a.download = "programare-barberzen.ics";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+    }
 
-      if (banner) {
-        banner.textContent = `PROGRAMAREA DVS. A FOST EFECTUATĂ CU SUCCES — ${activeDay.dateLabel} (${activeDay.isoDate}), ora ${timeVal}, pachet ${pkg.name} (${pkg.price} lei).`;
-        banner.classList.remove("hidden");
+    function init() {
+      if (window.supabase && typeof window.supabase.createClient === "function") {
+        SB = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { global: { fetch: bzSafeFetch } });
       }
-      if (msg) msg.textContent = "Confirmarea a fost trimisă către calendar și pe adresa ta de email.";
-      await loadSiteBookedSlots();
-    }
-
-    function renderLookbook(filter = "all") {
-      const grid = document.getElementById("lookbook-grid");
-      if (!grid) return;
-      const items = filter === "all" ? LOOKBOOK_ITEMS : LOOKBOOK_ITEMS.filter((x) => x.category === filter);
-      grid.innerHTML = items.map((item) => `
-        <div class="bz-glass rounded-3xl p-5 flex flex-col justify-between gap-4 hover:border-[#D49A5A]/40 transition">
-          <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-[#D49A5A]">${item.tag}</span>
-            <h3 class="text-lg font-bold text-white mt-1">${item.title}</h3>
-          </div>
-          <button type="button" onclick="selectAndBook('${item.pkg}')" class="w-full py-2.5 rounded-xl bg-white/[0.06] hover:bg-[#D49A5A] hover:text-[#0A0B0E] text-xs font-bold text-white transition cursor-pointer">
-            Alege acest stil →
-          </button>
-        </div>
-      `).join("");
-    }
-
-    function filterLookbook(category) {
-      document.querySelectorAll(".lb-filter").forEach((btn) => {
-        const active = btn.getAttribute("data-filter") === category;
-        btn.className = active
-          ? "lb-filter px-4 py-2 rounded-full text-xs font-bold bg-[#D49A5A] text-[#0A0B0E] shrink-0 transition cursor-pointer"
-          : "lb-filter px-4 py-2 rounded-full text-xs font-semibold bg-white/[0.05] text-gray-300 border border-white/10 shrink-0 transition cursor-pointer";
+      renderSvc(); renderBoard(); renderStatus(); goStep(1);
+      setInterval(renderStatus, 60000);
+      $("svc-list").addEventListener("click", (e) => { const b = e.target.closest("[data-key]"); if (b) setPkg(b.dataset.key); });
+      $("board").addEventListener("click", (e) => { const b = e.target.closest("[data-pkg]"); if (b) goBook(b.dataset.pkg); });
+      $("chips").addEventListener("click", (e) => { const b = e.target.closest("[data-pkg]"); if (b) goBook(b.dataset.pkg); });
+      $("cal").addEventListener("click", (e) => {
+        const c = e.target.closest("[data-i]");
+        if (c) return selectDay(parseInt(c.dataset.i, 10));
+        const n = e.target.closest("[data-d]");
+        if (n) {
+          let y = st.view.y, m = st.view.m + parseInt(n.dataset.d, 10);
+          if (m < 0) { m = 11; y--; }
+          if (m > 11) { m = 0; y++; }
+          st.view = { y: y, m: m };
+          renderCal();
+        }
       });
-      renderLookbook(category);
+      $("slots").addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (b) { st.slot = b.dataset.t; renderHours(); $("msg").textContent = ""; } });
+      $("next-step").addEventListener("click", nextStep);
+      $("back-btn").addEventListener("click", () => { if (st.step > 1) goStep(st.step - 1); });
+      $("next-btn").addEventListener("click", () => {
+        if (!nextPick) return;
+        if ($("done").hidden === false) again(true);
+        st.day = nextPick.idx; st.slot = nextPick.time; st.view = null;
+        goStep(3); renderCal(); loadBusy(); scrollToBook();
+      });
+      $("ics-btn").addEventListener("click", downloadIcs);
+      $("again-btn").addEventListener("click", () => again());
+      document.querySelectorAll("[data-go]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); goBook(); }));
+      $("map-btn").addEventListener("click", () => {
+        $("map-box").innerHTML = `<iframe class="map-frame" title="Harta BarberZen" src="${MAP_SRC}" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+      });
+      setTimeout(findNext, 300);
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState !== "visible") return;
+        const prev = DAYS[0].iso;
+        DAYS = buildDays();
+        if (prev !== DAYS[0].iso) { st.day = Math.max(0, DAYS.findIndex((d) => !d.closed)); st.slot = null; st.view = null; }
+        renderStatus(); findNext();
+        if (st.step === 2) { renderCal(); loadBusy(); }
+      });
     }
-
-    updateQuickSummary();
-    renderLookbook("all");
-    renderSiteDaysStrip();
+    document.addEventListener("DOMContentLoaded", init);
   </script>
 </body>
 </html>
