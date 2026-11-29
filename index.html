@@ -46,6 +46,9 @@
     ]
   }
   </script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://vietdqcdjvkzuvzgzulw.supabase.co" crossorigin>
+  <link rel="dns-prefetch" href="https://script.google.com">
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -99,6 +102,15 @@
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
     }
+
+    .modal-solid {
+      background: linear-gradient(160deg, #1B1713 0%, #12141A 60%);
+      border: 1px solid rgba(212, 154, 90, 0.32);
+      box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.8);
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+    body.modal-open { overflow: hidden; }
 
     .btn-copper {
       background: linear-gradient(135deg, #E3B074 0%, #C78947 100%);
@@ -598,8 +610,8 @@
   </footer>
 
   <!-- ================= MODAL PROGRAMARE ================= -->
-  <div id="booking-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm items-center justify-center p-4">
-    <div class="bz-glass-copper rounded-3xl max-w-md w-full p-5 sm:p-6 space-y-3 max-h-[92dvh] overflow-y-auto">
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden bg-black/85 items-center justify-center p-4">
+    <div class="modal-solid rounded-3xl max-w-md w-full p-5 sm:p-6 space-y-3 max-h-[92dvh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 id="modal-title" class="text-xl font-bold text-white">Programare BarberZen</h3>
         <button type="button" onclick="closeBookingModal()" class="w-9 h-9 rounded-full bg-white/[0.07] text-gray-200 font-bold cursor-pointer">✕</button>
@@ -642,8 +654,8 @@
     </div>
   </div>
 
-  <div id="subscription-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm items-center justify-center p-4">
-    <div class="bz-glass-copper rounded-3xl max-w-md w-full p-6 space-y-4">
+  <div id="subscription-modal" class="fixed inset-0 z-50 hidden bg-black/85 items-center justify-center p-4">
+    <div class="modal-solid rounded-3xl max-w-md w-full p-6 space-y-4">
       <div class="flex items-center justify-between">
         <h3 id="sub-modal-title" class="text-xl font-bold text-white">Solicitare Abonament</h3>
         <button type="button" onclick="closeSubscriptionModal()" class="w-9 h-9 rounded-full bg-white/[0.07] text-gray-200 font-bold cursor-pointer">✕</button>
@@ -1005,23 +1017,39 @@
     }
 
     let siteReqId = 0;
+    const siteBusyCache = {}; // iso -> { t, busy } valabil 45 s, ca schimbarea zilei să fie instantanee
+
     async function loadSiteBookedSlots() {
       const reqId = ++siteReqId;
       const activeDay = SITE_DAYS[selectedSiteDayIndex] || SITE_DAYS[0];
       let busy = [];
       if (activeDay && !activeDay.closed) {
-        const gcalP = fetchGoogleCalendarBusy(activeDay.isoDate);
-        let dbBusy = [];
-        if (SITE_SB) {
-          try {
-            const { data } = await SITE_SB.rpc("get_busy_slots", { p_date: activeDay.isoDate });
-            dbBusy = (data || []).map((b) => { const s = timeToMinutes(b.booking_time); return { start: s, end: s + (parseInt(b.duration_min, 10) || 30) }; });
-          } catch (_e) {}
+        const hit = siteBusyCache[activeDay.isoDate];
+        if (hit && Date.now() - hit.t < 45000) {
+          busy = hit.busy;
+        } else {
+          const msg = document.getElementById("site-booking-msg");
+          const sel = document.getElementById("site-booking-time");
+          if (msg) msg.textContent = "Se încarcă orele libere...";
+          if (sel) sel.innerHTML = `<option value="">Se încarcă...</option>`;
+          const dbP = SITE_SB
+            ? SITE_SB.rpc("get_busy_slots", { p_date: activeDay.isoDate })
+                .then(({ data }) => (data || []).map((b) => { const s = timeToMinutes(b.booking_time); return { start: s, end: s + (parseInt(b.duration_min, 10) || 30) }; }))
+                .catch(() => [])
+            : Promise.resolve([]);
+          const [gcal, db, brk] = await Promise.all([
+            fetchGoogleCalendarBusy(activeDay.isoDate),
+            dbP,
+            fetchBreakBusy(SITE_SB, activeDay.isoDate)
+          ]);
+          busy = [...gcal, ...db, ...brk];
+          siteBusyCache[activeDay.isoDate] = { t: Date.now(), busy };
         }
-        busy = [...(await gcalP), ...dbBusy, ...(await fetchBreakBusy(SITE_SB, activeDay.isoDate))];
       }
       if (reqId !== siteReqId) return;
       siteBusyIntervals = busy;
+      const msg2 = document.getElementById("site-booking-msg");
+      if (msg2 && msg2.textContent === "Se încarcă orele libere...") msg2.textContent = "";
       syncSiteSlotDropdown();
     }
 
@@ -1036,6 +1064,7 @@
       const modal = document.getElementById("booking-modal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
+      document.body.classList.add("modal-open");
       loadSiteBookedSlots();
     }
 
@@ -1043,6 +1072,7 @@
       const modal = document.getElementById("booking-modal");
       modal.classList.add("hidden");
       modal.classList.remove("flex");
+      document.body.classList.remove("modal-open");
     }
 
     function openBookingModalFromQuick() {
@@ -1139,6 +1169,7 @@
       btn.disabled = false;
       btn.textContent = "Confirmă programarea";
 
+      siteBusyCache[activeDay.isoDate] = null;
       if (error) {
         if (msg) {
           const netErr = /failed to fetch|networkerror|load failed/i.test(error.message || "");
@@ -1188,7 +1219,6 @@
     updateQuickSummary();
     renderLookbook("all");
     renderSiteDaysStrip();
-    loadSiteBookedSlots();
   </script>
 </body>
 </html>
