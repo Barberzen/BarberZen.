@@ -505,7 +505,7 @@
       return out;
     }
     let DAYS = buildDays();
-    const st = { pkg: "modern", day: Math.max(0, DAYS.findIndex((d) => !d.closed)), slot: null, busy: [], loading: false, view: null, submitting: false, last: null, step: 1 };
+    const st = { chosen: false, pkg: "modern", day: Math.max(0, DAYS.findIndex((d) => !d.closed)), slot: null, busy: [], loading: false, view: null, submitting: false, last: null, step: 1 };
     const activeDay = () => DAYS[st.day] || DAYS[0];
 
     function chainedSlots(iso, dur, busyList) {
@@ -575,7 +575,7 @@
       const id = ++nextReq;
       $("next-btn").disabled = true; nextPick = null;
       $("next-when").textContent = "Caut..."; $("next-meta").textContent = "Verific calendarul salonului.";
-      const p = PKG[st.pkg];
+      const p = PKG[st.pkg], need = st.chosen ? p.min : 20;
       let tried = 0;
       for (let i = 0; i < DAYS.length && tried < 6; i++) {
         const d = DAYS[i];
@@ -583,11 +583,11 @@
         tried++;
         const busy = await getBusy(d.iso);
         if (id !== nextReq) return;
-        const free = chainedSlots(d.iso, p.min, busy);
+        const free = chainedSlots(d.iso, need, busy);
         if (free.length) {
           nextPick = { idx: i, time: free[0] };
           $("next-when").textContent = shortDay(d.iso, i) + ", " + free[0];
-          $("next-meta").textContent = p.name + ", " + p.price + " lei, " + p.min + " min";
+          $("next-meta").textContent = st.chosen ? p.name + ", " + p.price + " lei, " + p.min + " min" : "Alegi serviciul la pasul următor.";
           $("next-btn").disabled = false;
           return;
         }
@@ -599,7 +599,7 @@
     /* randare */
     function renderSvc() {
       $("svc-list").innerHTML = PACKAGES.map((p) =>
-        `<button type="button" role="radio" aria-checked="${p.key === st.pkg}" class="svc-row" data-key="${p.key}"><span class="svc-name">${p.name}</span><span class="svc-price">${p.price} lei</span><span class="svc-meta">${p.short}, ${p.min} min</span></button>`
+        `<button type="button" role="radio" aria-checked="${st.chosen && p.key === st.pkg}" class="svc-row" data-key="${p.key}"><span class="svc-name">${p.name}</span><span class="svc-price">${p.price} lei</span><span class="svc-meta">${p.short}, ${p.min} min</span></button>`
       ).join("");
     }
     function renderBoard() {
@@ -637,9 +637,9 @@
       $("hours-title").innerHTML = "Orele libere<small>" + esc(longDate(d.iso)) + "</small>";
       if (d.closed) { st.slot = null; box.innerHTML = `<p class="slot-note">Salonul este închis în ziua aleasă.</p>`; renderSummary(); return; }
       if (st.loading) { box.innerHTML = `<p class="slot-note">Se încarcă orele libere...</p>`; renderSummary(); return; }
-      const free = chainedSlots(d.iso, PKG[st.pkg].min, st.busy);
+      const free = chainedSlots(d.iso, st.chosen ? PKG[st.pkg].min : 20, st.busy);
       if (!free.length) { st.slot = null; box.innerHTML = `<p class="slot-note">Nu mai sunt ore libere în această zi pentru acest serviciu. Alege altă zi.</p>`; renderSummary(); return; }
-      if (st.slot && free.indexOf(st.slot) < 0) st.slot = null;
+      if (st.slot && free.indexOf(st.slot) < 0) { st.slot = null; if (st.chosen) $("msg").textContent = "Ora aleasă nu încape pentru acest serviciu. Alege altă oră."; }
       const startH = Math.floor(t2m(d.sched.start) / 60), endH = Math.ceil(t2m(d.sched.end) / 60), minStart = minutesNowIfToday(d.iso);
       let html = "";
       for (let h = startH; h < endH; h++) {
@@ -660,9 +660,9 @@
     function renderSummary() {
       const p = PKG[st.pkg], d = activeDay();
       const when = st.slot && !d.closed ? longDate(d.iso) + ", " + st.slot : "Alege o oră";
-      $("sum-svc").textContent = p.name + ", " + p.price + " lei, " + p.min + " min";
+      $("sum-svc").textContent = st.chosen ? p.name + ", " + p.price + " lei, " + p.min + " min" : "Alege serviciul";
       $("sum-when").textContent = when;
-      $("peek").textContent = st.step === 1 ? "" : p.name + " · " + p.price + " lei" + (st.slot && !d.closed ? " · " + longDate(d.iso) + ", " + st.slot : "");
+      $("peek").textContent = st.step === 1 || !st.chosen ? "" : p.name + " · " + p.price + " lei" + (st.slot && !d.closed ? " · " + longDate(d.iso) + ", " + st.slot : "");
     }
 
     function renderStatus() {
@@ -695,7 +695,7 @@
     function scrollToBook() { $("rezerva").scrollIntoView({ behavior: "smooth", block: "start" }); }
     function setPkg(key) {
       if (!PKG[key]) return;
-      st.pkg = key; renderSvc();
+      st.pkg = key; st.chosen = true; renderSvc();
       if (st.step === 2) loadBusy();
       renderSummary(); findNext();
     }
@@ -712,7 +712,7 @@
       if (window.innerWidth < 900) $("hours-title").scrollIntoView({ behavior: "smooth", block: "start" });
     }
     function nextStep() {
-      if (st.step === 1) return goStep(2);
+      if (st.step === 1) { if (!st.chosen) return fail("Alege un serviciu ca să continui."); return goStep(2); }
       if (st.step === 2) {
         if (activeDay().closed) return fail("Alege o zi în care salonul este deschis.");
         if (!st.slot) return fail("Alege o oră liberă.");
@@ -725,6 +725,7 @@
       if (st.submitting) return;
       const d = activeDay(), p = PKG[st.pkg], v = valid();
       $("msg").textContent = "";
+      if (!st.chosen) { goStep(1); return fail("Alege un serviciu."); }
       if (d.closed || !st.slot) { goStep(2); return fail("Alege o zi și o oră liberă."); }
       if (!v.name) return fail("Scrie numele și prenumele.", "f-name");
       if (!v.phone) return fail("Scrie un număr de telefon valid.", "f-phone");
@@ -810,7 +811,7 @@
         if (!nextPick) return;
         if ($("done").hidden === false) again(true);
         st.day = nextPick.idx; st.slot = nextPick.time; st.view = null;
-        goStep(3); renderCal(); loadBusy(); scrollToBook();
+        st.view = null; goStep(1); loadBusy(); scrollToBook(); $("msg").textContent = "Am reținut prima oră liberă. Alege serviciul și continuă.";
       });
       $("ics-btn").addEventListener("click", downloadIcs);
       $("again-btn").addEventListener("click", () => again());
